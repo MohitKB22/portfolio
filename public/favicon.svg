@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#080B14"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="#8B5CF6" fill-opacity="0.18" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="32" y="41" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#F8FAFC">MB</text>
+</svg>

@@ -1,0 +1,561 @@
+{
+  "profile": {
+    "name": "Mohit Barse",
+    "firstName": "Mohit",
+    "lastName": "Barse",
+    "initials": "MB",
+    "title": "AI Engineer & FDE Enthusiast",
+    "headline": "Building intelligent AI systems and turning complex problems into production-ready solutions.",
+    "intro": "I build LLM applications, tool-using agents and the backend services around them, then deploy them so people can use them. Five of my projects are live right now.",
+    "tagline": "I build intelligent systems, integrate technology to solve real-world problems, and take ideas from concept to deployment.",
+    "about": [
+      "I'm an AI Engineer focused on building practical, intelligent systems that solve real-world problems. My interests span generative AI, LLM applications, retrieval-augmented generation (RAG), agentic workflows and backend engineering.",
+      "I enjoy working across the whole development lifecycle: understanding the problem, designing the system architecture, integrating AI capabilities, building reliable backend services and deploying applications people can actually use.",
+      "I'm particularly interested in Forward Deployed Engineering, where engineering meets real customer problems. I like translating complex requirements into practical solutions, integrating different technologies, and iterating quickly based on what users actually need.",
+      "My goal is to build scalable, reliable and human-centred AI products that deliver measurable value."
+    ],
+    "principles": [
+      "An agent should ask before it does anything it can't undo.",
+      "An answer should show where it came from, or say it doesn't know.",
+      "Quality gets checked in CI, not by feel.",
+      "Demo data gets labelled as demo data."
+    ],
+    "focusAreas": [
+      {
+        "title": "AI engineering",
+        "description": "LLM applications, retrieval and evaluation, built on tested FastAPI services rather than notebooks."
+      },
+      {
+        "title": "Agentic AI",
+        "description": "Tool-using agents with permissions, approval gates and an audit trail for every action."
+      },
+      {
+        "title": "Forward deployed mindset",
+        "description": "Start from the real workflow, integrate with the systems already in place, ship, then iterate with the people using it."
+      }
+    ],
+    "avatar": "/images/avatar.jpg",
+    "avatarLocal": "/images/avatar-portrait.jpg",
+    "location": "Pune, Maharashtra, India",
+    "locality": "Pune",
+    "region": "Maharashtra",
+    "countryCode": "IN",
+    "timezone": "IST (UTC+5:30)",
+    "email": "mohitbarse2230@gmail.com",
+    "availability": {
+      "status": "available",
+      "label": "Open to AI Engineer and FDE roles",
+      "detail": "Looking for AI Engineer, Applied AI and Forward Deployed Engineer roles. Happy to relocate."
+    },
+    "pronouns": "he/him",
+    "languages": ["English", "Hindi", "Marathi"]
+  },
+  "social": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/MohitKB22",
+      "icon": "github",
+      "handle": "MohitKB22"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mohit-b-9a997b301/",
+      "icon": "linkedin",
+      "handle": "mohit-b-9a997b301"
+    },
+    {
+      "name": "LeetCode",
+      "url": "https://leetcode.com/u/Mohit_Barse/",
+      "icon": "leetcode",
+      "handle": "Mohit_Barse"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:mohitbarse2230@gmail.com",
+      "icon": "mail",
+      "handle": "mohitbarse2230@gmail.com"
+    }
+  ],
+  "navigation": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about" },
+    { "label": "Projects", "href": "/projects" },
+    { "label": "Skills", "href": "/skills" },
+    { "label": "Achievements", "href": "/achievements" },
+    { "label": "Blog", "href": "/blog" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "experience": [
+    {
+      "id": "qspiders",
+      "role": "Python Full Stack Developer Intern",
+      "company": "QSpiders",
+      "companyUrl": "https://qspiders.com",
+      "logoText": "QS",
+      "location": "Pune, India",
+      "type": "Internship",
+      "start": "2026-05",
+      "end": null,
+      "current": true,
+      "summary": "Building Python REST APIs and improving how the team tests and debugs them.",
+      "highlights": [
+        "Engineered RESTful APIs in Python, improving backend maintainability through modular application design and structured data validation.",
+        "Optimised debugging and testing workflows, working with cross-functional teams to resolve implementation and data-quality issues."
+      ],
+      "stack": ["Python", "REST APIs", "SQL", "Git"]
+    },
+    {
+      "id": "labmentix",
+      "role": "AI/ML Engineer Intern",
+      "company": "Labmentix Edtech Private Limited",
+      "companyUrl": null,
+      "logoText": "LM",
+      "location": "Hybrid, Pune",
+      "type": "Internship",
+      "start": "2025-12",
+      "end": "2026-06",
+      "current": false,
+      "summary": "Evaluated LLM output against quality guidelines and improved the data behind the evaluations.",
+      "highlights": [
+        "Evaluated LLM responses against quality guidelines, identifying error patterns and improving response relevance and accuracy by 30%.",
+        "Validated structured and unstructured datasets, performing root-cause analysis to improve annotation consistency and evaluation quality."
+      ],
+      "stack": ["LLM Evaluation", "Python", "Prompt Engineering", "Data Annotation"]
+    },
+    {
+      "id": "codons",
+      "role": "Data Analytics Intern",
+      "company": "Codon's Technologies",
+      "companyUrl": null,
+      "logoText": "CT",
+      "location": "Nagpur, India",
+      "type": "Internship",
+      "start": "2025-11",
+      "end": "2026-02",
+      "current": false,
+      "summary": "Turned raw records into analysis-ready datasets and found the anomalies in them.",
+      "highlights": [
+        "Processed and analysed 10,000+ records using Python, ensuring consistent, high-quality datasets for downstream analytics.",
+        "Conducted exploratory data analysis to identify anomalies, improving dataset quality and supporting data-driven decisions."
+      ],
+      "stack": ["Python", "Pandas", "SQL", "EDA"]
+    }
+  ],
+  "education": [
+    {
+      "id": "tgpcet",
+      "institution": "Tulsiramji Gaikwad Patil College of Engineering",
+      "degree": "Bachelor of Technology",
+      "field": "Computer Science & Engineering (Data Science)",
+      "location": "Nagpur, Maharashtra",
+      "start": "2022",
+      "end": "2026",
+      "score": "First Class",
+      "scoreLabel": "Classification",
+      "logoText": "TG",
+      "highlights": [
+        "Specialised in data science: machine learning, deep learning, statistics and data engineering."
+      ]
+    },
+    {
+      "id": "stpaul",
+      "institution": "St. Paul Junior College, Hudkeshwar",
+      "degree": "Higher Secondary Certificate (HSC)",
+      "field": "Science: PCM with Computer Science",
+      "location": "Nagpur, Maharashtra",
+      "start": "2020",
+      "end": "2022",
+      "score": "71.33%",
+      "scoreLabel": "Percentage",
+      "logoText": "SP",
+      "highlights": ["Science stream with mathematics and computer science as core subjects."]
+    },
+    {
+      "id": "montfort",
+      "institution": "Montfort School",
+      "degree": "Secondary School Certificate (SSC)",
+      "field": "General Studies",
+      "location": "Nagpur, Maharashtra",
+      "start": "2007",
+      "end": "2020",
+      "score": "65.75%",
+      "scoreLabel": "Percentage",
+      "logoText": "MS",
+      "highlights": []
+    }
+  ],
+  "skillLevels": {
+    "core": {
+      "label": "Core",
+      "description": "Used across many shipped projects, including the live ones."
+    },
+    "proficient": {
+      "label": "Proficient",
+      "description": "Used in several projects; comfortable building with it independently."
+    },
+    "working": {
+      "label": "Working knowledge",
+      "description": "Used in at least one project or course; still building depth."
+    }
+  },
+  "skillGroups": [
+    {
+      "id": "genai",
+      "name": "AI & Generative AI",
+      "description": "Building applications on large language models: retrieval, agents, tools and evaluation.",
+      "skills": [
+        {
+          "name": "Large language model applications",
+          "level": "core",
+          "evidence": [
+            "controlplane",
+            "privia",
+            "automail-agent",
+            "self-healing-rag",
+            "ai-inference-observatory"
+          ]
+        },
+        {
+          "name": "Retrieval-augmented generation",
+          "level": "core",
+          "evidence": ["controlplane", "self-healing-rag", "stockvision-pro"]
+        },
+        {
+          "name": "Agentic AI workflows",
+          "level": "core",
+          "evidence": ["controlplane", "privia", "automail-agent", "self-healing-rag"]
+        },
+        {
+          "name": "LLM evaluation and guardrails",
+          "level": "proficient",
+          "evidence": ["evalforge", "guardrails-gateway", "controlplane", "Labmentix internship"]
+        },
+        {
+          "name": "Prompt engineering",
+          "level": "proficient",
+          "evidence": ["Labmentix internship", "automail-agent", "self-healing-rag"]
+        },
+        {
+          "name": "Tool use and Model Context Protocol",
+          "level": "working",
+          "evidence": ["privia", "Anthropic Academy courses"]
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Programming & Backend",
+      "description": "The services that turn a model into something people can call, trust and deploy.",
+      "skills": [
+        {
+          "name": "Python",
+          "level": "core",
+          "evidence": [
+            "controlplane",
+            "privia",
+            "ai-inference-observatory",
+            "threatflow",
+            "stockvision-pro"
+          ]
+        },
+        {
+          "name": "FastAPI",
+          "level": "core",
+          "evidence": [
+            "controlplane",
+            "privia",
+            "ai-inference-observatory",
+            "threatflow",
+            "ecommerce-intelligence-platform"
+          ]
+        },
+        {
+          "name": "REST API design",
+          "level": "core",
+          "evidence": ["controlplane", "ai-inference-observatory", "QSpiders internship"]
+        },
+        {
+          "name": "SQL and PostgreSQL",
+          "level": "proficient",
+          "evidence": [
+            "controlplane",
+            "ai-inference-observatory",
+            "stockvision-pro",
+            "missionpulse"
+          ]
+        },
+        {
+          "name": "TypeScript and React",
+          "level": "proficient",
+          "evidence": ["ai-inference-observatory", "privia", "controlplane", "stockvision-pro"]
+        },
+        {
+          "name": "JavaScript",
+          "level": "working",
+          "evidence": ["threatflow", "guardrails-gateway"]
+        }
+      ]
+    },
+    {
+      "id": "ml-data",
+      "name": "AI/ML & Data",
+      "description": "Models measured against baselines, with evaluation that does not leak.",
+      "skills": [
+        {
+          "name": "Machine learning (scikit-learn, XGBoost)",
+          "level": "proficient",
+          "evidence": [
+            "ecommerce-intelligence-platform",
+            "stockvision-pro",
+            "datasentinel",
+            "missionpulse"
+          ]
+        },
+        {
+          "name": "Model evaluation and calibration",
+          "level": "proficient",
+          "evidence": [
+            "bloodprint-research-platform",
+            "ecommerce-intelligence-platform",
+            "evalforge"
+          ]
+        },
+        {
+          "name": "Data processing and validation",
+          "level": "proficient",
+          "evidence": ["datasentinel", "Codon's Technologies internship"]
+        },
+        {
+          "name": "Data analytics",
+          "level": "proficient",
+          "evidence": ["Codon's Technologies internship", "stockvision-pro"]
+        },
+        {
+          "name": "Deep learning (PyTorch)",
+          "level": "working",
+          "evidence": ["bloodprint-research-platform", "roadsight"]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools & Engineering",
+      "description": "Getting software from a laptop to a URL, and keeping it honest once it is there.",
+      "skills": [
+        {
+          "name": "Git and GitHub Actions",
+          "level": "core",
+          "evidence": ["privia", "stockvision-pro", "evalforge", "datasentinel"]
+        },
+        {
+          "name": "Deployment (Render, Vercel, GitHub Pages)",
+          "level": "core",
+          "evidence": [
+            "controlplane",
+            "ai-inference-observatory",
+            "threatflow",
+            "stockvision-pro",
+            "privia"
+          ]
+        },
+        {
+          "name": "API integration",
+          "level": "core",
+          "evidence": [
+            "ai-inference-observatory",
+            "controlplane",
+            "automail-agent",
+            "guardrails-gateway"
+          ]
+        },
+        {
+          "name": "Docker",
+          "level": "proficient",
+          "evidence": ["controlplane", "ai-inference-observatory", "threatflow", "missionpulse"]
+        },
+        {
+          "name": "Database migrations (Alembic)",
+          "level": "proficient",
+          "evidence": ["controlplane", "ai-inference-observatory", "missionpulse"]
+        },
+        {
+          "name": "Linux",
+          "level": "working",
+          "evidence": ["privia", "Docker images for deployed services"]
+        }
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Research thesis: From AGI to ASI",
+      "description": "A 25-chapter study of human-compatible, emotion-aware and self-correcting artificial superintelligence, with a falsification programme of 30 failure hypotheses and 42 proposed experiments.",
+      "metric": "25 chapters",
+      "href": "/blog/human-compatible-ai",
+      "linkLabel": "Read the article",
+      "date": "Oct 2026"
+    },
+    {
+      "title": "Published paper on stock price forecasting",
+      "description": "\"Stock Price Forecasting: A NIFTY 50 Case Study\", published in IJARSCT, Volume 6, Issue 12.",
+      "metric": "IJARSCT",
+      "href": null,
+      "linkLabel": null,
+      "date": "Apr 2026"
+    },
+    {
+      "title": "Five AI applications deployed and open to try",
+      "description": "Controlplane, AI Inference Observatory, ThreatFlow, StockVision Pro and AutoMail Agent each run as a public demo, alongside the PRIVIA product site.",
+      "metric": "5 live",
+      "href": "/projects",
+      "linkLabel": "See the projects",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Shipped PRIVIA 1.0.0 for three desktop platforms",
+      "description": "Installers for macOS, Windows and Linux built and smoke-tested in CI, published with SHA-256 checksums and backed by 508 Python tests.",
+      "metric": "v1.0.0",
+      "href": "https://github.com/MohitKB22/Privia/releases/latest",
+      "linkLabel": "View the release",
+      "date": "2026"
+    },
+    {
+      "title": "Improved LLM response quality during evaluation work",
+      "description": "At Labmentix, identified recurring error patterns in LLM responses against quality guidelines, improving response relevance and accuracy by 30%.",
+      "metric": "+30%",
+      "href": null,
+      "linkLabel": null,
+      "date": "2026"
+    },
+    {
+      "title": "300+ DSA problems solved",
+      "description": "Regular problem-solving practice on LeetCode.",
+      "metric": "300+",
+      "href": "https://leetcode.com/u/Mohit_Barse/",
+      "linkLabel": "LeetCode profile",
+      "date": "2026"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Associate AI Engineer for Developers",
+      "issuer": "DataCamp",
+      "platform": "DataCamp",
+      "year": null,
+      "url": null,
+      "skills": ["LLM applications", "AI engineering"]
+    },
+    {
+      "name": "Building with the Claude API",
+      "issuer": "Anthropic",
+      "platform": "Anthropic Academy",
+      "year": null,
+      "url": null,
+      "skills": ["Claude API", "Prompting"]
+    },
+    {
+      "name": "Introduction to Model Context Protocol",
+      "issuer": "Anthropic",
+      "platform": "Anthropic Academy",
+      "year": null,
+      "url": null,
+      "skills": ["MCP", "Tool integration"]
+    },
+    {
+      "name": "Tool Use with the Messages API",
+      "issuer": "Anthropic",
+      "platform": "Anthropic Academy",
+      "year": null,
+      "url": null,
+      "skills": ["Tool use", "Agents"]
+    },
+    {
+      "name": "Introduction to Evals",
+      "issuer": "Anthropic",
+      "platform": "Anthropic Academy",
+      "year": null,
+      "url": null,
+      "skills": ["Evaluation"]
+    },
+    {
+      "name": "Claude Platform 101",
+      "issuer": "Anthropic",
+      "platform": "Anthropic Academy",
+      "year": null,
+      "url": null,
+      "skills": ["Claude platform"]
+    },
+    {
+      "name": "Machine Learning Specialization",
+      "issuer": "Stanford University & DeepLearning.AI",
+      "platform": "Coursera",
+      "year": "2025",
+      "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+      "skills": ["Supervised learning", "Unsupervised learning", "Recommender systems"]
+    },
+    {
+      "name": "Deep Learning Specialization",
+      "issuer": "DeepLearning.AI",
+      "platform": "Coursera",
+      "year": "2025",
+      "url": "https://www.coursera.org/specializations/deep-learning",
+      "skills": ["Neural networks", "CNNs", "Sequence models"]
+    },
+    {
+      "name": "AWS Cloud Technology Consultant Professional Certificate",
+      "issuer": "Amazon Web Services",
+      "platform": "Coursera",
+      "year": "2026",
+      "url": "https://www.coursera.org/professional-certificates/aws-cloud-technology-consultant",
+      "skills": ["AWS core services", "Cloud architecture"]
+    }
+  ],
+  "thesis": {
+    "title": "From AGI to ASI",
+    "subtitle": "A Study of Human-Compatible, Emotion-Aware, and Self-Correcting Artificial Superintelligence",
+    "author": "Mohit Barse",
+    "date": "October 2026",
+    "url": "https://drive.google.com/file/d/1V3jrIS2GLcnXllqhdNA8e9CtIflwM5nH/view?usp=drive_link",
+    "articleSlug": "human-compatible-ai",
+    "facts": [
+      { "label": "Chapters", "value": "25" },
+      { "label": "Failure hypotheses", "value": "30" },
+      { "label": "Proposed experiments", "value": "42" },
+      { "label": "Run as simulation studies", "value": "5" }
+    ]
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "subheading": "I'm looking for AI Engineer, Applied AI and Forward Deployed Engineer roles, and I'm happy to relocate. Send a message here or email me directly.",
+    "topics": [
+      "AI Engineer roles",
+      "Forward Deployed Engineer roles",
+      "Applied AI projects",
+      "Research collaboration"
+    ]
+  },
+  "seo": {
+    "siteName": "Mohit Barse — AI Engineer & FDE Enthusiast",
+    "defaultTitle": "Mohit Barse — AI Engineer & FDE Enthusiast",
+    "titleTemplate": "%s · Mohit Barse",
+    "description": "Mohit Barse is an AI Engineer in Pune, India, building LLM applications, agentic workflows and the backend services around them, from prototype to deployment.",
+    "keywords": [
+      "Mohit Barse",
+      "AI Engineer",
+      "Forward Deployed Engineer",
+      "FDE",
+      "Applied AI Engineer",
+      "LLM Engineer",
+      "Agentic AI",
+      "RAG",
+      "LangGraph",
+      "FastAPI",
+      "Python",
+      "AI portfolio",
+      "Pune",
+      "India"
+    ],
+    "locale": "en_IN",
+    "twitterHandle": "@mohitkb22"
+  }
+}

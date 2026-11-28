@@ -1,0 +1,1146 @@
+{
+  "linksVerified": "2026-11-28",
+  "projects": [
+    {
+      "slug": "controlplane",
+      "title": "Controlplane",
+      "tagline": "An enterprise control plane for registering, running, evaluating and governing tool-using AI agents.",
+      "category": "LLM Platforms & Safety",
+      "featured": true,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Controlplane",
+      "github": "https://github.com/MohitKB22/Controlplane",
+      "demo": "https://controlplane-03g1.onrender.com",
+      "demoLabel": "Live demo",
+      "demoNote": "Runs on Render's free tier, so the first request after a quiet spell can take up to a minute. Demo sign-in details are shown on the login page.",
+      "problem": "Once an AI agent leaves the prototype stage, a team needs the same things around every agent: versioning, retrieval over its own documents, guardrails, evaluation, cost tracking and access control. Building those per agent is slow, and leaving them out makes the agent impossible to operate or audit.",
+      "solution": "One FastAPI and React platform that treats agents as versioned, inspectable graphs and wraps every run with retrieval, guardrails, evaluation, cost attribution and an audit log. It runs fully offline with deterministic local providers, and switches to Azure OpenAI, Azure AI Search, Blob Storage and Azure Monitor through environment variables, with no code changes.",
+      "architecture": [
+        {
+          "layer": "Web console",
+          "detail": "React 18, TypeScript, Vite and TanStack Query over a versioned REST API."
+        },
+        {
+          "layer": "API",
+          "detail": "FastAPI with Pydantic v2, 14 versioned routers and an RBAC check on every endpoint."
+        },
+        {
+          "layer": "Agent runtime",
+          "detail": "A nine-node LangGraph pipeline with retries, model fallback and a full trace for every run."
+        },
+        {
+          "layer": "Retrieval",
+          "detail": "PDF, DOCX, TXT, MD, CSV and JSON are extracted, chunked, embedded and indexed, then searched with a similarity threshold, hybrid reranking and citations."
+        },
+        {
+          "layer": "Providers",
+          "detail": "Swappable LLM, embedding, vector-store and blob providers, each with a local and an Azure implementation."
+        },
+        {
+          "layer": "Data",
+          "detail": "SQLAlchemy 2 and Alembic over PostgreSQL (SQLite locally): 24 tables with UUID keys and soft delete."
+        }
+      ],
+      "features": [
+        "Agent lifecycle: create, version, roll back, duplicate and archive",
+        "Prompt registry with versioning, variables, promotion and rollback",
+        "Guardrails for prompt injection, PII redaction, tool allowlists and citation enforcement",
+        "Evaluation with eight metrics, pass thresholds, regression detection and CSV export",
+        "Per-request cost attribution by model, agent and team, with budgets",
+        "Append-only audit log of every change, with secrets redacted"
+      ],
+      "highlights": [
+        "Provider interfaces turn the move from offline mode to Azure into a configuration change. The active mode is reported on /health/ready and on every run trace.",
+        "The offline model is extractive: it answers only with sentences from retrieved context and says when the context does not cover the question, so the demo never invents a citation.",
+        "An Azure resource without credentials reports not_configured and zeroes rather than a plausible-looking uptime.",
+        "JWT and API-key auth, five RBAC roles from admin to viewer, rate limiting, upload validation and security headers."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Qdrant",
+        "Redis",
+        "React",
+        "TypeScript",
+        "Azure OpenAI",
+        "Docker"
+      ],
+      "metrics": [
+        {
+          "label": "Agent graph nodes",
+          "value": "9"
+        },
+        {
+          "label": "Versioned API routers",
+          "value": "14"
+        },
+        {
+          "label": "Evaluation metrics",
+          "value": "8"
+        }
+      ],
+      "results": "Deployed as a public demo on Render with five seeded roles, each showing a different level of access. The repository's build report separates what was verified end to end, what was verified with mocks, and what still needs an Azure subscription.",
+      "limitations": [
+        "A working vertical slice, not a finished product.",
+        "Nothing has been deployed to Azure yet; Azure mode is verified with mocks.",
+        "Guardrails are heuristics rather than a security boundary, and evaluation scores are lexical proxies."
+      ]
+    },
+    {
+      "slug": "privia",
+      "title": "PRIVIA",
+      "tagline": "A local-first desktop AI assistant that asks before it acts and keeps a record of everything it does.",
+      "category": "Agentic AI",
+      "featured": true,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Privia",
+      "github": "https://github.com/MohitKB22/Privia",
+      "demo": "https://mohitkb22.github.io/Privia/",
+      "demoLabel": "Website and downloads",
+      "demoNote": "A desktop app: the site links to the v1.0.0 installers for macOS, Windows and Linux.",
+      "problem": "An assistant that can read files, draft email and change a calendar is only useful if you can trust it with that access. Most assistants send data to the cloud by default and let model output trigger actions directly, so one bad completion or one injected instruction can touch real files or send real mail.",
+      "solution": "PRIVIA runs a local model through Ollama, with a local database and no account, sync or telemetry. The model only proposes structured tool calls. A deterministic runtime validates each call against a schema and the permissions the user granted, shows a preview of anything consequential for approval, runs it with a timeout and records the result. No code path leads from model output to a side effect without passing through that runtime.",
+      "architecture": [
+        {
+          "layer": "Desktop shell",
+          "detail": "Tauri 2 (Rust) picks a free loopback port and a per-launch token, then starts and stops the bundled backend."
+        },
+        {
+          "layer": "Interface",
+          "detail": "React 18, TypeScript and Tailwind in the Tauri web view, with no shell, filesystem or dialog permissions."
+        },
+        {
+          "layer": "Backend",
+          "detail": "A frozen Python FastAPI sidecar behind a Host and Origin guard, token auth, size limits and rate limits."
+        },
+        {
+          "layer": "Agent loop",
+          "detail": "Classify, plan, check policy, execute, verify, respond."
+        },
+        {
+          "layer": "Tool runtime",
+          "detail": "Schema validation, permission check, confirmation, timeout and audit for every tool call."
+        },
+        {
+          "layer": "Storage and models",
+          "detail": "SQLite with migrations under ~/.privia; Ollama locally, OpenAI or Anthropic only when enabled."
+        }
+      ],
+      "features": [
+        "Finds and summarises documents in folders the user has allowed",
+        "Notes, memories, a day and week planner and email drafts in one workspace",
+        "Approval IDs are a SHA-256 hash of the conversation, the tool and its exact arguments: single use and expiring",
+        "A Privacy Center that exports everything stored as JSON and deletes data by category",
+        "Cloud inference needs both a configured provider and an explicit permission",
+        "An offline planner keeps every tool working when no model is installed"
+      ],
+      "highlights": [
+        "Paths are resolved before they are checked, so ../ and symlinks cannot escape an allowed folder, and credential files stay blocked even inside one.",
+        "Web pages, emails, files and command output are wrapped as untrusted data and screened for injected instructions before a model sees them.",
+        "The local API refuses foreign Host headers and browser origins, which blocks DNS rebinding and cross-site requests from other tabs.",
+        "GitHub Actions builds every installer, smoke-tests the backend on each platform and drafts a release with SHA-256 checksums."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Ollama",
+        "React",
+        "TypeScript",
+        "Tauri",
+        "Rust",
+        "PyInstaller",
+        "GitHub Actions"
+      ],
+      "metrics": [
+        {
+          "label": "Python tests",
+          "value": "508",
+          "note": "Unit, integration, security and end-to-end"
+        },
+        {
+          "label": "Frontend tests",
+          "value": "31"
+        },
+        {
+          "label": "Desktop platforms",
+          "value": "3",
+          "note": "macOS, Windows and Linux"
+        }
+      ],
+      "results": "Version 1.0.0 is published on GitHub Releases with installers for macOS (Apple Silicon and Intel), Windows and Linux, alongside a product site on GitHub Pages.",
+      "limitations": [
+        "Installers are not code-signed or notarised yet, so macOS and Windows show a warning on first launch.",
+        "Without a local model, replies are phrased from templates.",
+        "One person per installation; there is no multi-user mode."
+      ]
+    },
+    {
+      "slug": "ai-inference-observatory",
+      "title": "AI Inference Observatory",
+      "tagline": "Latency, throughput, error and GPU observability for LLM inference endpoints, measured from requests the platform actually made.",
+      "category": "LLM Platforms & Safety",
+      "featured": true,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Gpu-Observatory",
+      "github": "https://github.com/MohitKB22/Gpu-Observatory",
+      "demo": "https://ai-inference-observatory-8dp7.onrender.com",
+      "demoLabel": "Live demo",
+      "demoNote": "A locked public demo on Render's free tier: it runs on labelled demo models, and the first load can take about a minute.",
+      "problem": "Teams that serve models through OpenAI-compatible APIs, vLLM and Hugging Face endpoints get a different view of performance from each provider, and dashboards often blend sample data with real traffic. Without one measured record, it is hard to compare models honestly or catch a regression.",
+      "solution": "A model registry and playground that sends prompts to registered endpoints, measures latency around the real provider call and records every attempt, failures included. PostgreSQL computes P50, P95 and P99 latency, throughput and error rate for any window. Demo data is labelled wherever it appears and can be excluded with one switch.",
+      "architecture": [
+        {
+          "layer": "Dashboard",
+          "detail": "React and TypeScript, served by nginx or by the API process in the single-container build."
+        },
+        {
+          "layer": "API",
+          "detail": "FastAPI with Pydantic validation, one error shape and request-ID logging middleware."
+        },
+        {
+          "layer": "Providers",
+          "detail": "Demo, OpenAI-compatible, vLLM and Hugging Face backends behind one shared interface."
+        },
+        {
+          "layer": "Monitoring",
+          "detail": "Connection checks every 60 seconds, psutil plus NVML or nvidia-smi sampling, and scraping of vLLM /metrics."
+        },
+        {
+          "layer": "Storage",
+          "detail": "PostgreSQL 16 with Alembic migrations, and Prometheus exposition at /metrics."
+        }
+      ],
+      "features": [
+        "Model registry with encrypted API keys and on-demand connection checks",
+        "Inference playground that records latency, token counts and generation speed",
+        "Performance analytics with percentiles, request rate and per-model comparison",
+        "Infrastructure view of host, worker, GPU and live vLLM queue and KV-cache usage",
+        "Searchable request logs with filters that live in the URL, so views can be shared"
+      ],
+      "highlights": [
+        "Token counts are marked exact only when the provider reports them. Otherwise they are estimated, stored as estimated and shown with a ~ prefix.",
+        "GPU figures come only from NVML or nvidia-smi. With neither available, the API returns available: false and the reason, and the UI says so.",
+        "Public-demo mode makes the registry read-only, limits the playground to demo models and rate-limits visitors, so the server never calls a URL a visitor supplied.",
+        "API keys are encrypted with Fernet, never logged and never returned, and outbound requests do not follow redirects."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Alembic",
+        "React",
+        "TypeScript",
+        "vLLM",
+        "Prometheus",
+        "Docker"
+      ],
+      "metrics": [
+        {
+          "label": "Backend tests",
+          "value": "119",
+          "note": "Run against PostgreSQL 16"
+        },
+        {
+          "label": "Frontend tests",
+          "value": "35"
+        },
+        {
+          "label": "Provider types",
+          "value": "4"
+        }
+      ],
+      "results": "Running as a locked public demo on Render with a Neon PostgreSQL database. Every figure the demo shows is labelled as sample data, not a production measurement.",
+      "limitations": [
+        "No built-in authentication: a real deployment needs a reverse proxy or VPN in front of it.",
+        "Responses are not streamed, so time-to-first-token is not measured.",
+        "Utilisation history is kept in memory for about an hour per worker."
+      ]
+    },
+    {
+      "slug": "threatflow",
+      "title": "ThreatFlow",
+      "tagline": "A multi-stage SOC pipeline that turns raw security logs into triage decisions, ATT&CK mappings, mitigation plans and incident reports.",
+      "category": "Monitoring & Detection",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Threatflow",
+      "github": "https://github.com/MohitKB22/Threatflow",
+      "demo": "https://threatflow-gdn3.onrender.com",
+      "demoLabel": "Live demo",
+      "demoNote": "Simulated telemetry, real pipeline analysis. Render's free tier can take a minute to wake.",
+      "problem": "Security analysts spend most of their time on alert volume and on writing similar incident reports by hand, and tools that hide how a severity was decided are hard to trust.",
+      "solution": "Five deterministic analysis stages (log triage, anomaly detection, threat correlation, mitigation planning and incident reporting) coordinated by an orchestrator that decides severity once, before the plan and the report are written, so every output agrees. A FastAPI dashboard streams events, alerts and incidents over Server-Sent Events.",
+      "architecture": [
+        {
+          "layer": "Telemetry",
+          "detail": "A built-in simulator for a three-site fictional company, or real logs through an API-key-protected ingest endpoint."
+        },
+        {
+          "layer": "Pipeline",
+          "detail": "Triage, 12 anomaly detectors, ATT&CK kill-chain correlation, P1 to P3 mitigation planning and markdown reports."
+        },
+        {
+          "layer": "Orchestrator",
+          "detail": "Sequencing, early close, authoritative severity and quality-control notes."
+        },
+        {
+          "layer": "Service",
+          "detail": "FastAPI with an SSE stream and SQLite in WAL mode."
+        },
+        {
+          "layer": "Dashboard",
+          "detail": "A zero-build front end in vanilla JavaScript modules with hand-written SVG charts."
+        }
+      ],
+      "features": [
+        "Overview, live events, incident workflow with audit trail, ATT&CK matrix and reports",
+        "A sandbox that runs each stage step by step on a fresh scenario or your own log",
+        "Incidents with P1, P2 and P3 actions, detection rules, IOCs and a correlated timeline",
+        "Simulated data labelled as simulated, with the simulator's ground truth shown separately"
+      ],
+      "highlights": [
+        "A chain that spans four or more ATT&CK tactics, or three that reach Exfiltration or Impact, escalates to Critical with a note explaining why.",
+        "External IPs come only from RFC 5737 documentation ranges, so no real host is ever shown as an attacker.",
+        "Building the dashboard surfaced and fixed an evaluator crash, several ATT&CK mapping errors and an unbounded run history that leaked memory."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Server-Sent Events",
+        "JavaScript",
+        "Docker",
+        "pytest"
+      ],
+      "metrics": [
+        {
+          "label": "Tests",
+          "value": "132"
+        },
+        {
+          "label": "Anomaly detectors",
+          "value": "12"
+        },
+        {
+          "label": "Full-pipeline score",
+          "value": "0.9375",
+          "note": "Labelled-dataset integration evaluation"
+        }
+      ],
+      "results": "Live on Render with 14 days of synthesised history. On the labelled evaluation set, full-pipeline integration scores 0.9375 and the overall score is 0.7288.",
+      "limitations": [
+        "The stages are deterministic rule engines, not machine-learning models.",
+        "The public demo has no authentication.",
+        "One process with SQLite: right for a demo or a small team, not a production SOC."
+      ]
+    },
+    {
+      "slug": "automail-agent",
+      "title": "AutoMail Agent",
+      "tagline": "An email agent that detects intent, drafts replies and holds risky messages for a person before anything is sent.",
+      "category": "Agentic AI",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/AutoMail-Agent",
+      "github": "https://github.com/MohitKB22/AutoMail-Agent",
+      "demo": "https://automail-agent.onrender.com/",
+      "demoLabel": "Live demo",
+      "demoNote": "Opens in demo mode, so no API key is needed. Render's free tier can take a minute to wake.",
+      "problem": "Shared inboxes mix meeting requests, complaints, sales leads and spam. Fully automatic replies are risky for complaints and urgent messages, but triaging everything by hand is slow.",
+      "solution": "A four-step pipeline: intent and sentiment detection, an editable reply draft, routing to a team with a priority, and an approval gate that auto-approves low-risk intents and holds complaints and urgent messages for review. It works with any OpenAI-compatible model, or with a local rule-based simulator in demo mode.",
+      "architecture": [
+        {
+          "layer": "Interface",
+          "detail": "Streamlit dashboard with a live, step-by-step processing log."
+        },
+        {
+          "layer": "Pipeline",
+          "detail": "Analyse, draft, route and approve."
+        },
+        {
+          "layer": "API",
+          "detail": "An optional FastAPI backend with interactive docs."
+        },
+        {
+          "layer": "Models",
+          "detail": "OpenAI, Groq, OpenRouter, Together or Ollama through one OpenAI-compatible client."
+        }
+      ],
+      "features": [
+        "Intent detection across eight categories, with a confidence score on each",
+        "Reply drafts that can be edited and regenerated in place",
+        "Approve, reject or send back to review, one at a time or in bulk",
+        "Batch processing of uploaded CSV files, with a downloadable template",
+        "Analytics with JSON and CSV export of the full audit trail"
+      ],
+      "highlights": [
+        "Nothing is sent automatically: every draft is surfaced for review.",
+        "Complaints and urgent messages always require human approval.",
+        "Provider presets and a connection test turn misconfiguration into a specific, actionable error."
+      ],
+      "stack": ["Python", "Streamlit", "FastAPI", "OpenAI-compatible APIs"],
+      "metrics": [
+        {
+          "label": "Intent categories",
+          "value": "8"
+        },
+        {
+          "label": "Pipeline steps",
+          "value": "4"
+        },
+        {
+          "label": "Supported providers",
+          "value": "5",
+          "note": "OpenAI, Groq, OpenRouter, Together, Ollama"
+        }
+      ],
+      "results": "Live on Render in demo mode, so every feature can be tried without an API key.",
+      "limitations": ["Demo mode uses a local rule-based simulator rather than a model."]
+    },
+    {
+      "slug": "stockvision-pro",
+      "title": "StockVision Pro",
+      "tagline": "Portfolio and risk analytics, explainable ML price prediction and document Q&A for Indian and US markets.",
+      "category": "Applied ML",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/stockvision-pro",
+      "github": "https://github.com/MohitKB22/stockvision-pro",
+      "demo": "https://stockvision-pro-web.vercel.app",
+      "demoLabel": "Live demo",
+      "demoNote": "A public demo on free tiers: the first request after a quiet spell is slower while the function and database wake up.",
+      "problem": "Retail investors and analysts move between separate tools for prices, portfolio risk and research documents, and price predictions rarely explain themselves.",
+      "solution": "A Next.js and FastAPI app covering both markets: a risk engine (VaR by three methods, Expected Shortfall, Sharpe, Sortino, drawdown, Monte Carlo and stress scenarios), model training and prediction with SHAP attributions, report generation, and a retrieval API that answers questions about uploaded PDFs with page-level citations.",
+      "architecture": [
+        {
+          "layer": "Frontend",
+          "detail": "Next.js on Vercel, with currency and digit grouping that follow the market."
+        },
+        {
+          "layer": "API",
+          "detail": "FastAPI with the ML and RAG services, deployed as a Vercel function."
+        },
+        {
+          "layer": "ML",
+          "detail": "XGBoost, LightGBM and Random Forest with walk-forward CV, Optuna search and a model registry."
+        },
+        {
+          "layer": "Retrieval",
+          "detail": "PDF extraction, chunking and embedding into FAISS or ChromaDB."
+        },
+        {
+          "layer": "Database",
+          "detail": "Neon serverless PostgreSQL, migrated and seeded by the API build step."
+        }
+      ],
+      "features": [
+        "Switch between India and US markets from the top bar",
+        "Risk engine with Monte Carlo fan charts, correlation matrices and historical stress scenarios",
+        "Model training with SHAP attributions and staging-to-production promotion",
+        "Report generation and download",
+        "Document Q&A over uploaded PDFs through the copilot API"
+      ],
+      "highlights": [
+        "The whole stack runs on free tiers: two Vercel projects and Neon PostgreSQL.",
+        "A Verify live deployment workflow checks the deployed site end to end: HTTP checks across both markets plus every page in headless Chromium.",
+        "A standard-library doctor script diagnoses broken environments, busy ports and missing seed data.",
+        "The public demo bounds what an anonymous visitor can cost: training limits, a 4 MB upload ceiling, storage quotas and per-IP rate limits."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "XGBoost",
+        "SHAP",
+        "FAISS",
+        "Vercel"
+      ],
+      "metrics": [
+        {
+          "label": "Backend tests",
+          "value": "248",
+          "note": "Run on SQLite and PostgreSQL"
+        },
+        {
+          "label": "Live checks passed",
+          "value": "41/41",
+          "note": "Verify workflow, 21 Oct 2026"
+        },
+        {
+          "label": "Markets",
+          "value": "2",
+          "note": "India and United States"
+        }
+      ],
+      "results": "Live on Vercel. On 21 October 2026 the verification workflow passed 41 of 41 HTTP checks, and all 11 pages loaded with no console errors or failed API calls.",
+      "limitations": [
+        "Price history is synthetic, because no market-data provider is reachable from the build environment. The real provider clients exist but need a key.",
+        "The API is unauthenticated by design; anything beyond a demo needs access control in front of it."
+      ]
+    },
+    {
+      "slug": "ecommerce-intelligence-platform",
+      "title": "E-Commerce Intelligence Platform",
+      "tagline": "A storefront backed by hybrid search, explainable recommendations, forecasting and price intelligence, with the MLOps tooling to run them.",
+      "category": "Applied ML",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Ecommerce-Intelligence-Platform",
+      "github": "https://github.com/MohitKB22/Ecommerce-Intelligence-Platform",
+      "demo": null,
+      "problem": "E-commerce ML often ships as isolated notebooks: a recommender here and a forecast there, with no shared features, no monitoring and no check that a model beats a simple baseline.",
+      "solution": "A FastAPI and React platform where five models (recommendations, review sentiment, demand forecasting, price intelligence and segmentation) share a feature store, register versioned artifacts, and report latency and drift from real traffic. Every model is measured against a baseline.",
+      "architecture": [
+        {
+          "layer": "Web client",
+          "detail": "React and TypeScript storefront with a personalised homepage."
+        },
+        {
+          "layer": "API gateway",
+          "detail": "FastAPI in front of product, recommendation and search services."
+        },
+        {
+          "layer": "ML layer",
+          "detail": "Model store with instrumentation for latency, call counts and errors."
+        },
+        {
+          "layer": "Ranking",
+          "detail": "A ranking engine that combines seven weighted signals."
+        },
+        {
+          "layer": "Feature store",
+          "detail": "Versioned, timestamped features in PostgreSQL with Redis-backed reads."
+        }
+      ],
+      "features": [
+        "Hybrid search: BM25 plus dense retrieval, typo tolerance and constraint parsing such as \"laptop under $500\"",
+        "Recommendations that state why each item was shown",
+        "Aspect-level review sentiment with negation handling",
+        "Model registry with versioned artifacts, metrics and dataset lineage",
+        "Drift detection against training baselines"
+      ],
+      "highlights": [
+        "Recommendations blend implicit-feedback SVD, item-item collaborative filtering and content embeddings, with weights fitted on a validation split.",
+        "Demand forecasts are a seasonal-naive baseline plus a gradient-boosted residual correction.",
+        "Structured JSON logs with correlation IDs, health and readiness probes, rate limiting and security headers."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "scikit-learn",
+        "PostgreSQL",
+        "Redis",
+        "Celery",
+        "React",
+        "TypeScript",
+        "Docker"
+      ],
+      "metrics": [
+        {
+          "label": "NDCG@10 vs popularity",
+          "value": "+4.6%",
+          "note": "On the bundled synthetic data"
+        },
+        {
+          "label": "Forecast MAE vs seasonal naive",
+          "value": "−8.5%",
+          "note": "On the bundled synthetic data"
+        },
+        {
+          "label": "Tests",
+          "value": "196",
+          "note": "169 backend and 27 frontend"
+        }
+      ],
+      "results": "On the bundled synthetic dataset every model beats its baseline: +4.6% NDCG@10 for recommendations, 91.5% sentiment accuracy against a 76.9% majority class, −8.5% forecast MAE and −51.1% price MAE.",
+      "limitations": [
+        "All bundled data is synthetic, produced by a latent-factor simulation. No real retailer's data is used."
+      ]
+    },
+    {
+      "slug": "missionpulse",
+      "title": "MissionPulse",
+      "tagline": "Real-time telemetry ingestion, anomaly detection, alerting and replay for simulated launch-vehicle missions.",
+      "category": "Monitoring & Detection",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/missionpulse",
+      "github": "https://github.com/MohitKB22/missionpulse",
+      "demo": null,
+      "problem": "A telemetry system has to keep up with high-rate streams, flag anomalies early, explain them, and let operators replay what happened, without losing or double-counting packets.",
+      "solution": "A broker-abstracted ingestion pipeline (in-process queues or Kafka and Redpanda) with retries, a dead-letter queue, backpressure and deduplication. It feeds per-stage residual models ensembled with an Isolation Forest, nine alert rules, and a mission-control console over WebSocket.",
+      "architecture": [
+        {
+          "layer": "Simulator",
+          "detail": "Generates mission telemetry, including injectable faults such as engine overheating."
+        },
+        {
+          "layer": "Broker",
+          "detail": "In-memory queues in the lite profile, Kafka or Redpanda in the full one."
+        },
+        {
+          "layer": "API",
+          "detail": "FastAPI with async SQLAlchemy 2 over PostgreSQL, JWT auth and three roles."
+        },
+        {
+          "layer": "Console",
+          "detail": "React and TypeScript with WebSocket telemetry at up to 20 Hz."
+        },
+        {
+          "layer": "Observability",
+          "detail": "Prometheus metrics, a provisioned Grafana dashboard and structured JSON logs."
+        }
+      ],
+      "features": [
+        "Anomaly Centre that explains what changed, when it started and how severe it is",
+        "Replay at 0.5× to 10× from stored telemetry, with jumps to any anomaly",
+        "Alerts with consecutive-breach and cooldown logic, plus acknowledge and resolve",
+        "Analytics on packet rate, missing packets, ingest latency and channel stability"
+      ],
+      "highlights": [
+        "Replay reads stored telemetry and never regenerates it.",
+        "The lite profile runs with no database server, broker or Docker; the full profile adds Redpanda, Redis, Prometheus and Grafana.",
+        "The console signs in with a seeded account in the background, so the API still issues and checks a JWT on every request."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Kafka",
+        "scikit-learn",
+        "React",
+        "TypeScript",
+        "Prometheus",
+        "Grafana"
+      ],
+      "metrics": [
+        {
+          "label": "Anomaly precision",
+          "value": "0.997",
+          "note": "Phase-matched synthetic set"
+        },
+        {
+          "label": "Anomaly F1",
+          "value": "0.85",
+          "note": "Phase-matched synthetic set"
+        },
+        {
+          "label": "Prometheus metrics",
+          "value": "20"
+        }
+      ],
+      "results": "On a phase-matched synthetic evaluation set, the detector reaches precision 0.997 and F1 0.85.",
+      "limitations": [
+        "An educational simulation: all telemetry is generated, and the detector is not aerospace-certified.",
+        "Not affiliated with or endorsed by any launch provider."
+      ]
+    },
+    {
+      "slug": "roadsight",
+      "title": "Roadsight",
+      "tagline": "A perception research platform for prerecorded road video: detection, lanes, signs and lights, depth, tracking and transparent risk estimates.",
+      "category": "Computer Vision",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Roadsight",
+      "github": "https://github.com/MohitKB22/Roadsight",
+      "demo": null,
+      "problem": "Perception demos often hide how a result was produced, mix synthetic and real output, and imply safety guarantees they do not have.",
+      "solution": "A staged pipeline with a pluggable backend for every stage. It runs on a bare CPU with classical computer vision and moves to YOLO detection and MiDaS depth when model weights are present. Results stream to a React dashboard over WebSocket, and its three execution modes (real, classical and demo) are never mixed.",
+      "architecture": [
+        {
+          "layer": "Input",
+          "detail": "Prerecorded video, image sequences or samples from public driving datasets."
+        },
+        {
+          "layer": "Perception",
+          "detail": "Detection, lanes, traffic signs and lights, monocular depth and ByteTrack-style tracking."
+        },
+        {
+          "layer": "Risk",
+          "detail": "A documented, inspectable heuristic with a reason and a quality score on every output."
+        },
+        {
+          "layer": "Service",
+          "detail": "FastAPI with REST and WebSocket endpoints."
+        },
+        {
+          "layer": "Dashboard",
+          "detail": "React 18 with an HTML5 video and canvas overlay."
+        }
+      ],
+      "features": [
+        "Classical and neural backends behind one interface per stage",
+        "A demo mode that watermarks the UI and marks every payload demo: true",
+        "Estimated distances labelled as estimates, with metric: false until calibrated",
+        "Model status that reports when and why real mode was degraded"
+      ],
+      "highlights": [
+        "Real mode never falls back silently: missing weights either raise a setup error or degrade to classical and report it through the API and the dashboard.",
+        "HIGH risk needs an object inside the predicted ego path, closing and confirmed over several frames. Proximity alone never produces it.",
+        "The repository contains no vehicle-control code of any kind."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "OpenCV",
+        "NumPy",
+        "YOLO",
+        "MiDaS",
+        "WebSockets",
+        "React",
+        "TypeScript"
+      ],
+      "metrics": [
+        {
+          "label": "Perception stages",
+          "value": "6"
+        },
+        {
+          "label": "Execution modes",
+          "value": "3",
+          "note": "Real, classical and demo, never mixed"
+        }
+      ],
+      "results": "Runs end to end on a CPU with classical backends, and uses neural backends when weights are installed.",
+      "limitations": [
+        "Research and simulation only. It analyses recorded video and controls nothing.",
+        "Monocular depth is not metric without camera calibration.",
+        "Classical lane detection produces geometry on about half the frames of the bundled sample."
+      ]
+    },
+    {
+      "slug": "bloodprint-research-platform",
+      "title": "BloodPrint Research Platform",
+      "tagline": "Ensemble computer vision with leakage-safe evaluation, calibrated confidence and explainability, built around a fingerprint classification task.",
+      "category": "Computer Vision",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Bloodgroup-prediction",
+      "github": "https://github.com/MohitKB22/Bloodgroup-prediction",
+      "demo": null,
+      "problem": "Any image classifier that leaves the notebook faces the same problems: leakage in evaluation, overconfident predictions, opaque decisions and an API that has to be secured. The target here, predicting ABO blood group from fingerprints, is a statistically contested hypothesis, which makes honest evaluation essential.",
+      "solution": "A shared ml/ package used by both training and serving, with fingerprint preprocessing, an EfficientNetV2, Vision Transformer and ConvNeXt ensemble, subject-grouped cross-validation, temperature-scaling calibration and Grad-CAM and attention-rollout explanations. An authenticated FastAPI backend and a React dashboard serve it.",
+      "architecture": [
+        {
+          "layer": "Edge",
+          "detail": "nginx as a reverse proxy in front of the frontend and API."
+        },
+        {
+          "layer": "Frontend",
+          "detail": "React 18, Vite and Tailwind, with a calibration dial and an explanation viewer."
+        },
+        {
+          "layer": "API",
+          "detail": "FastAPI under gunicorn and uvicorn, async SQLAlchemy 2 and JWT auth."
+        },
+        {
+          "layer": "Data",
+          "detail": "PostgreSQL for users and predictions, Redis for caching and rate limiting."
+        },
+        {
+          "layer": "ML package",
+          "detail": "Preprocessing and ensemble inference shared by training and serving."
+        }
+      ],
+      "features": [
+        "CLAHE, denoising and Gabor-filter ridge enhancement with an image-quality score",
+        "Ensemble of three timm backbones",
+        "Raw versus temperature-scaled confidence shown side by side",
+        "Grad-CAM for CNN backbones and attention rollout for the transformer"
+      ],
+      "highlights": [
+        "Subject-grouped StratifiedGroupKFold keeps fingerprints from the same person out of both train and test.",
+        "One implementation of preprocessing and inference serves training and the API, so the two cannot drift apart.",
+        "A model card states the limits of the underlying hypothesis before anyone uses the model."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "timm",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "React",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "metrics": [
+        {
+          "label": "Ensemble backbones",
+          "value": "3"
+        },
+        {
+          "label": "Explanation methods",
+          "value": "2",
+          "note": "Grad-CAM and attention rollout"
+        }
+      ],
+      "results": "A full platform with CI covering ML tests, backend tests, linting, the frontend build and a Docker build check.",
+      "limitations": [
+        "A research prototype, not a medical device. It must never be used for a clinical or transfusion decision."
+      ]
+    },
+    {
+      "slug": "datasentinel",
+      "title": "DataSentinel",
+      "tagline": "Data-quality monitoring with rule validation, ML anomaly detection, drift tracking and alerting, orchestrated by Airflow.",
+      "category": "Monitoring & Detection",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/datasentinel",
+      "github": "https://github.com/MohitKB22/datasentinel",
+      "demo": null,
+      "problem": "Bad data reaches models and dashboards quietly: nulls, duplicates, outliers, malformed dates and distribution drift rarely fail loudly.",
+      "solution": "A validation engine with a Great-Expectations-style rule suite, 24 engineered quality-signal features and three trained models (RandomForest, XGBoost and an Isolation Forest). It produces a 0 to 100 quality score with run history and alerts, served through FastAPI and Streamlit and orchestrated by an Airflow DAG with an F1 quality gate.",
+      "architecture": [
+        {
+          "layer": "Ingest",
+          "detail": "A synthetic generator, CSV uploads or the Airflow DAG."
+        },
+        {
+          "layer": "Validate",
+          "detail": "Null, duplicate, range, regex, date, category and KS-test drift expectations."
+        },
+        {
+          "layer": "Model",
+          "detail": "GridSearchCV-tuned classifiers and an Isolation Forest, tracked in MLflow."
+        },
+        {
+          "layer": "Monitor",
+          "detail": "SQLite run history with threshold alerts across console, email and Slack channels."
+        },
+        {
+          "layer": "Serve",
+          "detail": "A FastAPI service with OpenAPI docs and a Streamlit dashboard."
+        }
+      ],
+      "features": [
+        "Validation reports for every run",
+        "Composite quality score with history and trends",
+        "Interactive prediction and anomaly tool",
+        "Airflow 3 DAG from ingest to deploy"
+      ],
+      "highlights": [
+        "Reference statistics are fitted on the training split only, so evaluation stays leak-safe.",
+        "The DAG gates deployment on an explicit F1 threshold.",
+        "GitHub Actions CI and a production Dockerfile."
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "XGBoost",
+        "MLflow",
+        "Airflow",
+        "FastAPI",
+        "Streamlit",
+        "Docker"
+      ],
+      "metrics": [
+        {
+          "label": "Dataset rows",
+          "value": "103,000",
+          "note": "Synthetic, with injected issues"
+        },
+        {
+          "label": "Trained models",
+          "value": "3"
+        },
+        {
+          "label": "Tests",
+          "value": "54"
+        }
+      ],
+      "results": "A complete, runnable reference: real validation reports, trained and evaluated models, and a monitored pipeline over a 103,000-row dataset with deliberately injected issues.",
+      "limitations": ["The dataset is synthetic.", "Email and Slack alert channels are mocked."]
+    },
+    {
+      "slug": "self-healing-rag",
+      "title": "Self-Healing RAG",
+      "tagline": "A LangGraph RAG pipeline that checks its own answers for grounding, rewrites the query and retries before admitting it does not know.",
+      "category": "Agentic AI",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/self-healing-rag",
+      "github": "https://github.com/MohitKB22/self-healing-rag",
+      "demo": null,
+      "problem": "Naive retrieval-augmented generation fails silently. When retrieval is weak, the model still writes a fluent answer, and nothing in the pipeline notices.",
+      "solution": "A stateful LangGraph cycle: retrieve with FAISS and MiniLM embeddings, generate, critique the answer for grounding and, if it fails, reformulate the query and retrieve again. After the retry limit it returns a clear refusal instead of a guess.",
+      "architecture": [
+        {
+          "layer": "Retrieve",
+          "detail": "FAISS over sentence-transformers MiniLM embeddings."
+        },
+        {
+          "layer": "Generate",
+          "detail": "The LLM answers from the retrieved chunks."
+        },
+        {
+          "layer": "Critique",
+          "detail": "An agent returns grounded, confidence and reason."
+        },
+        {
+          "layer": "Reformulate",
+          "detail": "Rewrites the query and loops back to retrieval."
+        }
+      ],
+      "features": [
+        "Results include status, retry count and the last critique",
+        "Configurable retry limit and chunks per query",
+        "A graceful \"I don't have enough information\" exit"
+      ],
+      "highlights": [
+        "Validation is a node in the graph, not a wrapper around it.",
+        "Every LLM call is mocked in the tests, so the suite runs instantly with no API key."
+      ],
+      "stack": [
+        "Python",
+        "LangGraph",
+        "LangChain",
+        "FAISS",
+        "sentence-transformers",
+        "OpenAI",
+        "pytest"
+      ],
+      "metrics": [
+        {
+          "label": "Graph stages",
+          "value": "4"
+        },
+        {
+          "label": "Default retries",
+          "value": "2",
+          "note": "Configurable"
+        }
+      ],
+      "results": "A library and CLI demo that return a grounded answer or an explicit refusal, never a silent guess.",
+      "limitations": ["Live runs need an OpenAI key; tests do not."]
+    },
+    {
+      "slug": "guardrails-gateway",
+      "title": "Guardrails Gateway",
+      "tagline": "Provider-agnostic middleware that applies safety and output policies to every LLM request and response.",
+      "category": "LLM Platforms & Safety",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/Guardrails-Gateway",
+      "github": "https://github.com/MohitKB22/Guardrails-Gateway",
+      "demo": null,
+      "problem": "When safety checks live in every call site they drift apart, and nobody can say what the system actually blocks.",
+      "solution": "A gateway between the application and the model provider. Policies live in one YAML file and apply to every request and response: injection checks, PII redaction, toxicity filters, JSON schema enforcement, business rules, automatic retries and a safe fallback.",
+      "architecture": [
+        {
+          "layer": "Input guards",
+          "detail": "Prompt-injection detection, PII redaction, toxicity filtering and length limits."
+        },
+        {
+          "layer": "Provider",
+          "detail": "OpenAI, Anthropic or a mock provider for tests and CI."
+        },
+        {
+          "layer": "Output guards",
+          "detail": "JSON schema validation, required and disallowed phrases, and toxicity checks."
+        },
+        {
+          "layer": "Recovery",
+          "detail": "Retries for non-compliant output, then a configurable fallback message."
+        }
+      ],
+      "features": [
+        "Policies in YAML, applied without code changes",
+        "Competitor-mention and medical-advice blocking as business rules",
+        "Safe fallback responses when validation keeps failing"
+      ],
+      "highlights": [
+        "Rules change without a deploy.",
+        "The mock provider lets the whole test suite run in CI with no API keys."
+      ],
+      "stack": ["JavaScript", "Node.js", "YAML", "OpenAI", "Anthropic"],
+      "metrics": [
+        {
+          "label": "Providers",
+          "value": "3",
+          "note": "OpenAI, Anthropic, mock"
+        }
+      ],
+      "results": "A drop-in middleware with a provider-free test suite.",
+      "limitations": ["Heuristic checks: they reduce risk, they do not guarantee safety."]
+    },
+    {
+      "slug": "evalforge",
+      "title": "EvalForge",
+      "tagline": "CI quality gates for LLM applications: score outputs against a golden dataset and block merges when quality regresses.",
+      "category": "LLM Platforms & Safety",
+      "featured": false,
+      "year": "2026",
+      "status": "active",
+      "repo": "MohitKB22/EvalForge",
+      "github": "https://github.com/MohitKB22/EvalForge",
+      "demo": null,
+      "problem": "Prompt and model changes regress quality without failing a single test, and heavyweight evaluation stacks are too slow to run on every pull request.",
+      "solution": "A pure-Python evaluation framework with five metrics (relevancy, faithfulness, hallucination rate, semantic similarity and completeness), pluggable model adapters, configurable gates in GitHub Actions, pull-request summaries and a static dashboard on GitHub Pages.",
+      "architecture": [
+        {
+          "layer": "Dataset",
+          "detail": "102 curated questions across domains and difficulty levels."
+        },
+        {
+          "layer": "Adapters",
+          "detail": "Mock, rule-based, OpenAI and Anthropic."
+        },
+        {
+          "layer": "Scoring",
+          "detail": "Five lexical and grounding metrics with no ML dependencies."
+        },
+        {
+          "layer": "CI",
+          "detail": "Lint, unit tests, evaluation and dashboard deployment on every push and pull request."
+        }
+      ],
+      "features": [
+        "Merge blocking through configurable quality gates",
+        "Evaluation summaries posted to pull requests",
+        "Static HTML dashboard with no frontend build step"
+      ],
+      "highlights": [
+        "No PyTorch or Transformers dependency, so evaluation runs quickly in CI.",
+        "Mock and rule-based adapters make CI runs deterministic.",
+        "Fixes a duplicate-key overwrite bug and replaces deprecated Python 3.12 APIs from the project it builds on."
+      ],
+      "stack": ["Python", "GitHub Actions", "GitHub Pages", "OpenAI", "Anthropic"],
+      "metrics": [
+        {
+          "label": "Metrics",
+          "value": "5"
+        },
+        {
+          "label": "Golden questions",
+          "value": "102"
+        },
+        {
+          "label": "Model adapters",
+          "value": "4"
+        }
+      ],
+      "results": "Quality checks that run on every pull request and fail the build when a gate is breached.",
+      "limitations": [
+        "Scores are lexical proxies; an LLM judge would be needed for semantic scoring."
+      ]
+    }
+  ],
+  "archive": [
+    {
+      "name": "Tripfoundry",
+      "repo": "MohitKB22/Tripfoundry",
+      "github": "https://github.com/MohitKB22/Tripfoundry",
+      "description": "Offline travel planning app that turns a one-line trip brief into a costed, day-by-day itinerary using a curated dataset of countries, cities, hotels, attractions, flights and budgets.",
+      "language": "JavaScript"
+    },
+    {
+      "name": "StreamSight",
+      "repo": "MohitKB22/streamsight",
+      "github": "https://github.com/MohitKB22/streamsight",
+      "description": "Real-time event analytics pipeline with Kafka, XGBoost fraud detection, alerting, FastAPI services, Streamlit dashboards and Prometheus and Grafana monitoring.",
+      "language": "Python"
+    },
+    {
+      "name": "GenAI Pipelines",
+      "repo": "MohitKB22/Genai-Pipelines",
+      "github": "https://github.com/MohitKB22/Genai-Pipelines",
+      "description": "Five progressive projects covering retrieval, structured generation, multimodal search, tool use and real-time data, from document Q&A to multi-step systems.",
+      "language": "Python"
+    },
+    {
+      "name": "CareCompass",
+      "repo": "MohitKB22/Carecompass",
+      "github": "https://github.com/MohitKB22/Carecompass",
+      "description": "Safety-focused health guidance app for symptom explanations, report summaries, lifestyle support and first-aid guidance, with explicit boundaries against diagnosis and prescribing.",
+      "language": "Python"
+    },
+    {
+      "name": "Resume Analyser",
+      "repo": "MohitKB22/RESUME-ANALYSER",
+      "github": "https://github.com/MohitKB22/RESUME-ANALYSER",
+      "description": "Resume-to-job matching pipeline that extracts skills, scores fit, finds gaps, builds learning roadmaps, improves ATS bullets and generates interview preparation.",
+      "language": "Python"
+    },
+    {
+      "name": "Meeting Intelligence",
+      "repo": "MohitKB22/meeting-intelligence-app",
+      "github": "https://github.com/MohitKB22/meeting-intelligence-app",
+      "description": "Turns messy meeting notes into structured action items, decisions, summaries and follow-ups with AI assistance.",
+      "language": "JavaScript"
+    },
+    {
+      "name": "Project NEO",
+      "repo": "MohitKB22/Project-NEO",
+      "github": "https://github.com/MohitKB22/Project-NEO",
+      "description": "An agentic voice assistant with memory, system automation, wake-word activation and GPT-powered reasoning.",
+      "language": "Python"
+    },
+    {
+      "name": "F1 Analytics Dashboard",
+      "repo": "MohitKB22/F1-analytics-dashboard",
+      "github": "https://github.com/MohitKB22/F1-analytics-dashboard",
+      "description": "Formula 1 analytics and race-prediction dashboard combining XGBoost, sequence modelling, historical race data and weather scenarios.",
+      "language": "Python"
+    },
+    {
+      "name": "NeuroQ",
+      "repo": "MohitKB22/NeuroQ-Quantum-EEG-Seizure-Detection",
+      "github": "https://github.com/MohitKB22/NeuroQ-Quantum-EEG-Seizure-Detection",
+      "description": "Hybrid quantum-classical EEG research platform for seizure classification, with 19-channel signal processing, explainability, analysis history and API-based serving.",
+      "language": "Python"
+    },
+    {
+      "name": "TSLA Forecast Lab",
+      "repo": "MohitKB22/tsla-forecast-lab",
+      "github": "https://github.com/MohitKB22/tsla-forecast-lab",
+      "description": "Tesla market forecasting lab with sliding-window features, lightweight sequence-inspired models, evaluation metrics and an interactive Streamlit dashboard.",
+      "language": "Python"
+    },
+    {
+      "name": "Text Sentiment Engine",
+      "repo": "MohitKB22/text-sentiment-engine",
+      "github": "https://github.com/MohitKB22/text-sentiment-engine",
+      "description": "Local NLP pipeline for tokenisation, tagging, entities, VADER sentiment, emotions, keywords and aspect-level sentiment in a Streamlit app.",
+      "language": "Python"
+    },
+    {
+      "name": "Streamflix",
+      "repo": "MohitKB22/Netflix-clone",
+      "github": "https://github.com/MohitKB22/Netflix-clone",
+      "description": "In progress: a streaming platform architecture with Next.js 15, Prisma, Auth.js, PostgreSQL and TypeScript.",
+      "language": "TypeScript"
+    },
+    {
+      "name": "GestureFX",
+      "repo": "MohitKB22/gesturefx",
+      "github": "https://github.com/MohitKB22/gesturefx",
+      "description": "Real-time webcam gesture tracker that turns hand signs into on-screen overlays, with MediaPipe and OpenCV backends, fallback detection and automated tests.",
+      "language": "Python"
+    }
+  ]
+}

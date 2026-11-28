@@ -1,0 +1,473 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.ts';
+
+/* ========================================================================== *
+ *  Design tokens — Tailwind CSS v4, CSS-first. Dark only.
+ *
+ *  There is one palette and no theme switch. Every utility resolves through
+ *  these variables, so a palette change is an edit to this block alone.
+ *
+ *  Roles
+ *    night / surface / card   page → section → panel, darkest to lightest
+ *    brand   #8B5CF6          violet: identity, primary actions, active state
+ *    brand-deep #7C3AED       violet fill behind white text (5.7:1)
+ *    violet  #A78BFA          violet *text* on dark surfaces (7.2:1)
+ *    brand-accent #22D3EE     cyan: links, live status, data highlights
+ *    ink / muted / subtle     text, secondary text, small labels (≥5.4:1 on card)
+ *    line                     borders
+ *
+ *  NOTE ON NAMING: the page background token is `--color-night`, not
+ *  `--color-base`. Declaring `--color-base` makes Tailwind treat `text-base`
+ *  as a *colour* utility that shadows the built-in `text-base` font size.
+ *  Avoid token names that collide with Tailwind's scale words.
+ * ========================================================================== */
+@theme {
+  /* Surfaces */
+  --color-night: #080b14;
+  --color-surface: #101625;
+  --color-card: #121b2b;
+  --color-card-hover: #162135;
+  --color-elevated: #18233a;
+
+  /* Accents */
+  --color-brand: #8b5cf6;
+  --color-brand-deep: #7c3aed;
+  --color-brand-accent: #22d3ee;
+  --color-violet: #a78bfa;
+  --color-teal: #34d399;
+  --color-amber: #fbbf24;
+  --color-rose: #fb7185;
+
+  /* Text */
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-subtle: #8391a7;
+
+  /* Lines */
+  --color-line: #253047;
+  --color-line-strong: #33415c;
+
+  /* Type — one family, two widths of voice: Plex Sans for reading, Plex Mono
+     only for measured values and code. */
+  --font-sans:
+    var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Radii — hierarchy, not one radius for everything */
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.375rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+
+  --pattern-line: rgb(148 163 184 / 5%);
+  --glass-from: rgb(16 22 37 / 88%);
+  --glass-to: rgb(12 17 30 / 88%);
+  --prose-body: #cbd5e1;
+  --code-bg: #0b1120;
+  --scroll-thumb: #253047;
+  --scroll-thumb-hover: #33415c;
+  --shadow-card: 0 1px 0 0 rgb(248 250 252 / 4%) inset, 0 24px 48px -32px rgb(0 0 0 / 80%);
+  --shadow-lift: 0 1px 0 0 rgb(248 250 252 / 6%) inset, 0 28px 56px -30px rgb(0 0 0 / 90%);
+  --panel: rgb(148 163 184 / 4%);
+  --panel-2: rgb(148 163 184 / 7%);
+  --panel-3: rgb(148 163 184 / 10%);
+  --violet-wash: rgb(139 92 246 / 14%);
+  --cyan-wash: rgb(34 211 238 / 8%);
+}
+
+/* ========================================================================== *
+ *  Base
+ * ========================================================================== */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+    background-color: var(--color-night);
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(139 92 246 / 35%);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-night);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--color-night);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ========================================================================== *
+ *  Components
+ * ========================================================================== */
+@layer components {
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Opaque-leaning glass. A heavy backdrop-filter on a sticky bar re-composites
+     everything behind it on every scroll frame, so the blur is kept small. */
+  .glass {
+    background: linear-gradient(180deg, var(--glass-from), var(--glass-to));
+    border: 1px solid var(--color-line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* The one panel surface. Hover only changes the border, never the layout. */
+  .card-surface {
+    position: relative;
+    border-radius: var(--radius-3xl);
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.3s var(--ease-out-expo),
+      box-shadow 0.3s var(--ease-out-expo),
+      background-color 0.3s var(--ease-out-expo);
+  }
+  .card-interactive:hover {
+    border-color: rgb(139 92 246 / 45%);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .line-grid {
+    background-image:
+      linear-gradient(to right, var(--pattern-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--pattern-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .section-rule {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  .link-accent {
+    color: var(--color-brand-accent);
+    text-decoration: underline;
+    text-decoration-color: rgb(34 211 238 / 35%);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link-accent:hover {
+    text-decoration-color: var(--color-brand-accent);
+  }
+
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--color-teal);
+    box-shadow: 0 0 0 3px rgb(52 211 153 / 16%);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    transform: translateY(-180%);
+    border-radius: 0.625rem;
+    background: var(--color-brand-deep);
+    color: #fff;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: transform 0.25s var(--ease-out-expo);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+/* ========================================================================== *
+ *  Prose / MDX
+ * ========================================================================== */
+@layer components {
+  .prose-portfolio {
+    max-width: 68ch;
+    color: var(--prose-body);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-portfolio > * + * {
+    margin-top: 1.35em;
+  }
+  .prose-portfolio h2 {
+    margin-top: 2.75em;
+    margin-bottom: 0.6em;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-ink);
+    scroll-margin-top: 7rem;
+  }
+  .prose-portfolio h3 {
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    font-size: 1.22rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    scroll-margin-top: 7rem;
+  }
+  .prose-portfolio strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .prose-portfolio a {
+    color: var(--color-brand-accent);
+    text-decoration: underline;
+    text-decoration-color: rgb(34 211 238 / 40%);
+    text-underline-offset: 3px;
+  }
+  .prose-portfolio a:hover {
+    text-decoration-color: var(--color-brand-accent);
+  }
+  .prose-portfolio h2 a.heading-anchor,
+  .prose-portfolio h3 a.heading-anchor {
+    color: inherit;
+    text-decoration: none;
+  }
+  .prose-portfolio h2 a.heading-anchor:hover,
+  .prose-portfolio h3 a.heading-anchor:hover {
+    color: var(--color-violet);
+  }
+  .prose-portfolio ul,
+  .prose-portfolio ol {
+    padding-left: 1.4em;
+  }
+  .prose-portfolio ul {
+    list-style: disc;
+  }
+  .prose-portfolio ol {
+    list-style: decimal;
+  }
+  .prose-portfolio li {
+    margin-top: 0.5em;
+  }
+  .prose-portfolio li::marker {
+    color: var(--color-violet);
+  }
+  .prose-portfolio blockquote {
+    border-left: 2px solid var(--color-brand);
+    padding-left: 1.15rem;
+    color: var(--color-muted);
+    font-style: italic;
+  }
+  .prose-portfolio hr {
+    border-color: var(--color-line);
+    margin-block: 2.5em;
+  }
+  .prose-portfolio table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .prose-portfolio th,
+  .prose-portfolio td {
+    border: 1px solid var(--color-line);
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+  }
+  .prose-portfolio th {
+    background: var(--panel-2);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .prose-portfolio :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.855em;
+    background: rgb(139 92 246 / 12%);
+    color: var(--color-violet);
+    padding: 0.16em 0.42em;
+    border-radius: 0.375rem;
+    border: 1px solid rgb(139 92 246 / 25%);
+  }
+  .prose-portfolio pre {
+    overflow-x: auto;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-line);
+    background: var(--code-bg) !important;
+    padding: 1.15rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    box-shadow: var(--shadow-card);
+  }
+  .prose-portfolio pre code {
+    font-family: var(--font-mono);
+    display: grid;
+    background: transparent;
+  }
+  .prose-portfolio [data-line] {
+    padding-inline: 0.25rem;
+  }
+  .prose-portfolio [data-highlighted-line] {
+    background: rgb(139 92 246 / 14%);
+    border-left: 2px solid var(--color-brand);
+  }
+  .prose-portfolio figure[data-rehype-pretty-code-figure] {
+    margin-block: 1.6em;
+  }
+  .prose-portfolio [data-rehype-pretty-code-title] {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding: 0.55rem 1rem;
+  }
+  .prose-portfolio [data-rehype-pretty-code-title] + pre {
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+}
+
+/* ========================================================================== *
+ *  Utilities
+ * ========================================================================== */
+@utility bg-grid-fade {
+  mask-image: radial-gradient(60% 55% at 50% 40%, black, transparent 100%);
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 40%, black, transparent 100%);
+}
+
+/* ========================================================================== *
+ *  Scroll reveals — CSS only, no JavaScript
+ *
+ *  A JS animation library serialises its `initial` styles into the
+ *  server-rendered markup, so fading in from `opacity: 0` ships HTML whose
+ *  text is invisible until hydration finishes. Nothing below touches
+ *  `opacity`, and `animation-timeline` runs off the main thread so scrolling
+ *  stays smooth. `animation-fill-mode: both` holds an 18px offset before the
+ *  element enters view — never a hidden element. Browsers without
+ *  scroll-timeline support simply render the final state.
+ * ========================================================================== */
+@keyframes reveal-up {
+  from {
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes reveal-left {
+  from {
+    transform: translate3d(22px, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes reveal-right {
+  from {
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    .reveal-left {
+      animation-name: reveal-left;
+    }
+    .reveal-right {
+      animation-name: reveal-right;
+    }
+    .reveal-none {
+      animation-name: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
