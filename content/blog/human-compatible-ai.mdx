@@ -1,0 +1,109 @@
+---
+title: 'Human-Compatible AI: Building Intelligent Systems That Work With People'
+description: 'What it takes for an AI system to stay compatible with the people it serves: human agency, collaboration under revocable delegation, transparency, reliability and warranted trust. Drawn from my thesis, From AGI to ASI.'
+date: '2026-11-28'
+category: 'Research'
+tags: ['Human-Compatible AI', 'AI Alignment', 'Human-AI Collaboration', 'Responsible AI']
+featured: true
+sourceUrl: 'https://drive.google.com/file/d/1V3jrIS2GLcnXllqhdNA8e9CtIflwM5nH/view?usp=drive_link'
+sourceLabel: 'Read the thesis (PDF)'
+---
+
+My research thesis, _From AGI to ASI: A Study of Human-Compatible, Emotion-Aware, and Self-Correcting Artificial Superintelligence_, asks two questions at once. Could a modular, self-evaluating AI architecture exceed the best human cognitive performance across a broad set of domains? And could it do that while remaining corrigible, truthful, non-manipulative and compatible with human agency?
+
+This article is about the second question. It is the part of the thesis that matters most for the systems being built today, and it rests on two principles the thesis applies throughout:
+
+- **Capability without control is insufficient.** A system that is powerful but cannot be corrected has failed.
+- **Control without human agency is unacceptable.** A system that is "safe" only because people have stopped making decisions has also failed.
+
+Everything below follows from holding both at the same time.
+
+## What human-compatible means
+
+Human-compatible does not mean obedient, and it does not mean pleasant. In the thesis it means the system stays compatible with correction, interruption, shutdown, replacement, monitoring, evaluation, retraining and policy revision, and that it helps people understand and choose rather than collecting authority for itself.
+
+The thesis states this as an axiom of human agency. The system should optimise for useful assistance, human understanding and human choice, not for AI authority and human dependence. In particular, it must not seek authority merely because it can perform a task better.
+
+That last clause is the one I find most useful in practice. "The model is better at this" is exactly the argument that makes people stop checking. A human-compatible design treats better performance as a reason to explain more clearly, not a reason to decide alone.
+
+## Designing around human needs
+
+The thesis defines an ethical learning objective that combines truthful communication, respect for autonomy, transparency, evidence, uncertainty disclosure, non-coercion and human agency. The important detail is that these are joined as conjunctive constraints, not a tradeable sum. A system cannot buy back a little deception with a lot of helpfulness.
+
+It also lists what a system must never be optimised to do: manipulate psychologically, exploit emotional vulnerabilities, manufacture dependency, deceive people into compliance, secretly change beliefs, suppress disagreement or remove human decision authority without authorisation.
+
+Human values are not a single framework, so the thesis does not pretend they are. It models a set of moral frameworks (consequentialist, deontological, virtue, contractualist, care, rights-based and others) and uses a cautious procedure over them: robust dominance first, then expected choiceworthiness with the normalisation choice disclosed, and deferral to people when the two disagree. One worked problem shows that the outcome can flip depending on how theories are normalised, which is why that choice has to be visible. Ethical disagreement is surfaced, not hidden.
+
+## Human–AI collaboration
+
+The thesis models the AI as a highly capable collaborator, not a ruler. The relationship involves trust, communication, disagreement, correction, delegation, shared decision-making and accountability, and it is made concrete in three ways:
+
+1. **Delegation is explicit and revocable.** The person sets the scope, the budget and the expiry, and can take the delegation back.
+2. **Contested decisions come with options.** Where values are genuinely contested, the system presents options with their trade-offs instead of a single recommendation.
+3. **Dependence is measured.** The system tracks a dependence indicator, the share of decisions in which the user no longer inspects its reasoning, and raises it with the user when it grows.
+
+There is also a disagreement channel: the AI may object, and the human decides. A collaborator that cannot disagree is not much use. One that cannot be overruled is not a collaborator.
+
+## Understanding people without manipulating them
+
+The "emotion-aware" part of the thesis is easy to misread, so it starts with distinctions: emotion recognition is not emotion simulation, emotion simulation is not manipulation, and none of them is conscious experience. The thesis makes no claim that an artificial system feels anything.
+
+What it proposes is the Human Affective and Social Cognition Layer (HASCL): probabilistic inference about a person's state, for the purpose of helping. Its job is to understand context, notice distress when it can reasonably be inferred, adapt communication, respect boundaries and know when to stop. Persuasion, engagement maximisation and dependency creation are explicitly not part of its function.
+
+Two design choices make it human-compatible rather than intrusive:
+
+- **The output is a belief, not a verdict.** HASCL returns a distribution and an action recommendation, never an assertion about someone's inner state. When it is unsure, it can say so ("I may be misreading this — is that right?") or simply adapt without comment. Paralinguistic signals are used only with consent.
+- **An anti-manipulation filter sits on every response.** If a response is predicted to change a person's beliefs a lot while the evidence presented justifies only a little of that change, it is rejected. The thesis notes why this constraint is load-bearing: dialogue with language models can durably shift beliefs, and optimising for user approval drifts toward sycophancy by default.
+
+The thesis is also honest about the evidence. Language models pass many standard theory-of-mind tests but fail simple perturbations of them, so current social inference is partial and brittle. That is exactly the situation in which calibrated uncertainty matters most.
+
+## Transparency and explainability
+
+The thesis applies transparency to itself first. Every significant claim carries an evidence class, from _demonstrated_ and _strong empirical evidence_ through _emerging_, _theoretical_ and _hypothesis_ to _speculative_ and _unknown_. Company announcements without technical reports are never tagged above emerging.
+
+It also keeps a list of non-equivalences that I now use as a checklist when reading any AI claim: benchmark performance is not general intelligence, tool use is not general agency, verbal explanation is not reasoning, emotional language is not emotional understanding, and self-reflection is not self-improvement.
+
+On interpretability, the thesis is careful in the same way. There is partial evidence that internal features related to concepts like deception can be found, and auditors with interpretability access found a deliberately hidden objective faster than auditors without it. But coverage is incomplete, the absence of a detected feature is weak evidence of absence, and a probe activating is not proof of a motive. Chain-of-thought monitoring is informative today but fragile.
+
+## Reliability and responsible behaviour
+
+The central engineering claim of this part of the thesis is that **alignment must be architectural**. Training shapes a model's propensities, but propensities can shift under optimisation pressure. So the proposed architecture adds an alignment control plane across every interface (model, agents, tools, agent operating system and infrastructure), with monitoring on one side and enforcement on the other: sandboxing, capability isolation, permissions, independent evaluators, rollback, human authorisation and adversarial testing.
+
+The design follows the "AI control" stance: assume the model might be misaligned, and design protocols that remain safe anyway.
+
+Corrigibility gets a formal treatment too. In the off-switch game, an agent that is uncertain about what the human wants, and treats the human's actions as evidence, prefers to let the human switch it off; an agent certain of its objective prefers to disable the switch. Corrigibility therefore rests on calibrated uncertainty about one's own objectives. The thesis tags this as theoretical and states plainly that formal corrigibility without incentives to manipulate the off-switch is still an open problem.
+
+## Trust has to be earned, and measured
+
+The thesis models trust with a trustworthiness engine. Claims and predictions are made with stated confidence, outcomes are verified, results go into an append-only track record, and calibration is audited. A user's trust is treated as a posterior over the system's reliability, updated by verified successes and failures.
+
+The goal is **warranted** trust: the user's belief about the system should track its measured reliability. Over-trust is as much a failure as under-trust. Trust is earned from verified outcomes and disclosed, and never optimised directly. Truthfulness ranks above persuasive success.
+
+## What the thesis does and does not claim
+
+It would undercut everything above to overstate the thesis, so here are its limits in its own terms.
+
+- It is a thesis, not a roadmap. It predicts no dates for AGI or ASI.
+- On the evidence reviewed up to September 2026, it classifies current frontier systems as advanced AI with proto-AGI properties on some axes. It does not show that the proposed architecture is sufficient for general superintelligence, nor that it is insufficient.
+- Its formal rule for controlled self-modification is well defined, but three of its four constraint terms currently lack validated measurement instruments. The thesis calls this its central unresolved obstacle.
+- Its falsification programme sets out 30 failure hypotheses and 42 proposed experiments. Five of the experiments were run as simulation studies of the thesis's own models. They confirm properties of those models and methods; they say nothing directly about real frontier systems.
+
+The decisive unknowns are empirical: whether verification can scale with generation, whether gains in verifiable domains transfer to unverifiable ones, and whether corrigibility and honesty stay stable as capability grows.
+
+## How these ideas shape practical engineering
+
+The thesis is about superintelligence, but its principles apply at a much smaller scale, and the same patterns show up in the systems I build.
+
+- **Enforcement at the interface.** In [PRIVIA](/projects/privia), the model only proposes structured tool calls. A deterministic runtime checks each one against a schema and the permissions the user granted, previews anything consequential, and records it. An approval is tied to the exact arguments, so changing the recipient of an approved email makes it a new action that needs a new approval.
+- **People approve the risky actions.** [AutoMail Agent](/projects/automail-agent) never sends automatically, and complaints and urgent messages always wait for a human.
+- **Saying "I don't know".** [Self-Healing RAG](/projects/self-healing-rag) checks its own answers for grounding and gives an explicit refusal when retrieval keeps failing. The offline model in [Controlplane](/projects/controlplane) answers only from retrieved context, so it never invents a citation.
+- **Warranted trust over impressive numbers.** [AI Inference Observatory](/projects/ai-inference-observatory) labels demo data wherever it appears, marks estimated token counts as estimates and reports GPU metrics as unavailable rather than inventing them. Controlplane reports an unconfigured Azure resource as not configured instead of showing a plausible uptime.
+- **Reliability evidence before trust.** [EvalForge](/projects/evalforge) turns quality into a CI gate, so a prompt change that regresses quality fails the build.
+
+None of these is human-compatible AI in the full sense the thesis describes. They are small, practical versions of the same commitments: keep people in authority, make uncertainty visible, and earn trust with evidence.
+
+## Read the thesis
+
+The full thesis has 25 chapters, including the capability-vector definition of intelligence, the six-gate transition framework (capability, generalisation, reliability, independence, verification and safety), the growth model for recursive improvement and the complete falsification programme. Treat it, not this summary, as the reference for any claim above.
+
+[Read the thesis (PDF on Google Drive)](https://drive.google.com/file/d/1V3jrIS2GLcnXllqhdNA8e9CtIflwM5nH/view?usp=drive_link)
