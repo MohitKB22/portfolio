@@ -41,6 +41,7 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
+        <span aria-hidden className="nav-signal" />
         <div
           className={cn(
             'border-b transition-colors duration-300',

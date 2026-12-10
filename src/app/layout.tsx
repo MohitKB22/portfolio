@@ -11,6 +11,7 @@ import { Providers } from '@/components/providers';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { Backdrop } from '@/components/ui/backdrop';
+import { BOOT_SCRIPT, BootSequence } from '@/components/layout/boot-sequence';
 import { JsonLd } from '@/components/ui/json-ld';
 import { ScrollProgress } from '@/components/motion/scroll-progress';
 
@@ -90,8 +91,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${monaSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${monaSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-svh antialiased">
+        <BootSequence />
         <JsonLd data={personJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
 

@@ -3,7 +3,8 @@ import { cn } from '@/lib/utils';
 
 /**
  * A line drawing of what each featured system does, in the console's colours:
- * ice for the system, amber where it waits on a person, teal for live data.
+ * ice for the system, amber only where it waits on a person (PRIVIA's
+ * permission prompt), teal for live data.
  * Decorative only; the row beside it carries the content.
  */
 
@@ -11,7 +12,7 @@ const ICE = '#BFE0FF';
 const AMBER = '#FFB547';
 const TEAL = '#6EE7B7';
 
-/** Controlplane: an agent graph with nine nodes, one of them an approval gate. */
+/** Controlplane: its nine-node agent graph. */
 function AgentGraph() {
   const nodes: [number, number][] = [
     [34, 90],
@@ -33,7 +34,7 @@ function AgentGraph() {
           <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={cx === 88 ? 12 : 9} />
         ))}
       </g>
-      <circle cx="205" cy="90" r="10" stroke={AMBER} fill="rgb(255 181 71 / 15%)" />
+      <circle cx="205" cy="90" r="9" fill="#0c131e" />
       <circle cx="88" cy="90" r="4" fill={ICE} stroke="none" />
     </svg>
   );
@@ -78,8 +79,8 @@ function LatencyChart() {
         stroke={TEAL}
         strokeOpacity="0.8"
       />
-      <path d="M170 70v80" stroke={AMBER} strokeDasharray="3 4" strokeOpacity="0.6" />
-      <circle cx="170" cy="70" r="4" fill={AMBER} />
+      <path d="M170 70v80" stroke={ICE} strokeDasharray="3 4" strokeOpacity="0.5" />
+      <circle cx="170" cy="70" r="4" fill={ICE} />
     </svg>
   );
 }

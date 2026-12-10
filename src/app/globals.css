@@ -553,16 +553,540 @@
 @media (prefers-reduced-motion: no-preference) {
   .run-mark-done {
     animation: run-tick 0.35s var(--ease-out-expo) both;
-    animation-delay: calc(var(--i) * 380ms + 300ms);
+    animation-delay: calc(var(--i) * 380ms + 300ms + var(--boot-delay, 0s));
   }
   .run-step[data-state='done']::before {
     animation: run-line 0.4s linear both;
-    animation-delay: calc(var(--i) * 380ms + 480ms);
+    animation-delay: calc(var(--i) * 380ms + 480ms + var(--boot-delay, 0s));
   }
   .run-gate {
-    animation: run-in 0.5s var(--ease-out-expo) 1.6s both;
+    animation: run-in 0.5s var(--ease-out-expo) calc(1.6s + var(--boot-delay, 0s)) both;
   }
   .run-mark-gate {
-    animation: run-wait 2.8s ease-in-out 1.6s infinite;
+    animation: run-wait 2.8s ease-in-out calc(1.6s + var(--boot-delay, 0s)) infinite;
+  }
+}
+
+/* ========================================================================== *
+ *  Futuristic effects
+ *
+ *  Every effect here either plays once or answers the visitor, and each one
+ *  is switched off (or frozen at its end state) under prefers-reduced-motion:
+ *  the animations live inside `no-preference` blocks, and the global reduced
+ *  motion rule in Base cuts anything else to its last frame.
+ * ========================================================================== */
+
+/* Radar: the sweep turns once every --radar-period; a contact pings when the
+   beam's leading edge passes its bearing (its delay is set inline). */
+:root {
+  --radar-period: 9s;
+}
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 290deg,
+    rgb(191 224 255 / 5%) 330deg,
+    rgb(191 224 255 / 15%) 357deg,
+    rgb(191 224 255 / 38%) 360deg
+  );
+  mask-image: radial-gradient(circle, black 0 52%, transparent 72%);
+}
+.radar-contact-dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-teal);
+  box-shadow: 0 0 12px var(--color-teal);
+  opacity: 0.35;
+}
+.radar-contact-label {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--color-teal);
+  opacity: 0;
+}
+@keyframes radar-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes radar-ping {
+  0% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  8% {
+    opacity: 0.6;
+    transform: none;
+  }
+  40%,
+  100% {
+    opacity: 0.2;
+  }
+}
+@keyframes radar-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes radar-tag {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  24%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .radar-sweep {
+    animation: radar-turn var(--radar-period) linear infinite;
+  }
+  .radar-contact-dot {
+    animation: radar-ping var(--radar-period) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .radar-contact-dot::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-teal);
+    opacity: 0;
+    animation: radar-ring var(--radar-period) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .radar-contact-label {
+    animation: radar-tag var(--radar-period) linear infinite;
+    animation-delay: var(--delay);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep {
+    display: none;
+  }
+  .radar-contact-label {
+    opacity: 0.8;
+  }
+}
+
+/* Signal line along the bottom of the navigation */
+.nav-signal {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(31 45 68 / 80%) 10%,
+    rgb(31 45 68 / 80%) 90%,
+    transparent
+  );
+  pointer-events: none;
+}
+@keyframes nav-signal {
+  0% {
+    transform: translateX(-30vw);
+  }
+  60%,
+  100% {
+    transform: translateX(110vw);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-signal::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18vw;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-ice), transparent);
+    animation: nav-signal 5s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+}
+
+/* Subheading: one sweep of light after the name has decoded */
+.text-shine {
+  background: linear-gradient(100deg, var(--color-ice) 0 40%, #fff 48%, var(--color-ice) 56% 100%);
+  background-size: 260% 100%;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@keyframes text-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .text-shine {
+    animation: text-shine 1.4s calc(1.1s + var(--boot-delay, 0s)) cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+}
+
+/* Holographic panel: HUD corner brackets, a light travelling round the
+   border, faint scanlines and a soft scan band. */
+@property --sheen {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.holo {
+  position: relative;
+}
+.holo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--sheen),
+    transparent 0 70%,
+    rgb(191 224 255 / 85%) 82%,
+    transparent 92%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+.holo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(191 224 255 / 2.5%) 3px 4px);
+  pointer-events: none;
+}
+.holo-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(191 224 255 / 5%), transparent);
+  opacity: 0;
+}
+.hud-bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgb(191 224 255 / 75%);
+  border-style: solid;
+  pointer-events: none;
+}
+@keyframes holo-sheen {
+  to {
+    --sheen: 360deg;
+  }
+}
+@keyframes holo-scan {
+  0% {
+    opacity: 1;
+    transform: translateY(-6rem);
+  }
+  70%,
+  100% {
+    opacity: 1;
+    transform: translateY(42rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .holo::before {
+    animation: holo-sheen 6s linear infinite;
+  }
+  .holo-scan {
+    animation: holo-scan 5.5s ease-in-out infinite;
+  }
+}
+
+/* Data packets: a pulse runs down each finished step's connector in turn */
+.run-packet {
+  position: absolute;
+  left: calc(1rem - 3px);
+  top: 2.75rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 10px 2px var(--color-ice);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+@keyframes run-packet {
+  0% {
+    top: 2.75rem;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  26%,
+  100% {
+    top: calc(100% + 0.25rem);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .run-packet {
+    animation: run-packet 2.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    animation-delay: calc(var(--i) * 0.6s + 2.2s);
+  }
+}
+
+/* Architecture: request pulses down the stack and out to each service */
+.flow-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 10px 2px rgb(191 224 255 / 80%);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes flow-down {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  20% {
+    top: 100%;
+    opacity: 1;
+  }
+  23%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes flow-left {
+  0% {
+    left: 50%;
+    top: 0;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  10% {
+    left: 50%;
+    top: 35%;
+  }
+  24% {
+    left: 16.67%;
+    top: 35%;
+  }
+  32% {
+    left: 16.67%;
+    top: 100%;
+    opacity: 1;
+  }
+  35%,
+  100% {
+    left: 16.67%;
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes flow-mid {
+  0% {
+    left: 50%;
+    top: 0;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  24% {
+    left: 50%;
+    top: 100%;
+    opacity: 1;
+  }
+  27%,
+  100% {
+    left: 50%;
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes flow-right {
+  0% {
+    left: 50%;
+    top: 0;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  10% {
+    left: 50%;
+    top: 35%;
+  }
+  24% {
+    left: 83.33%;
+    top: 35%;
+  }
+  32% {
+    left: 83.33%;
+    top: 100%;
+    opacity: 1;
+  }
+  35%,
+  100% {
+    left: 83.33%;
+    top: 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-dot-down {
+    left: 50%;
+    animation: flow-down 3.2s linear infinite;
+    animation-delay: calc(var(--i) * 0.6s);
+  }
+  .flow-dot-left {
+    animation: flow-left 3.2s linear 1.2s infinite;
+  }
+  .flow-dot-mid {
+    animation: flow-mid 3.2s linear 1.2s infinite;
+  }
+  .flow-dot-right {
+    animation: flow-right 3.2s linear 1.2s infinite;
+  }
+}
+
+/* Boot sequence: shown once per visit. An inline script in <head> marks the
+   document as booted on repeat visits and for reduced motion, so the overlay
+   never paints for them. It never blocks clicks. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-night);
+  pointer-events: none;
+  animation: boot-out 0.35s ease-in 1.15s forwards;
+}
+.boot-line {
+  opacity: 0;
+  animation: boot-in 0.12s linear forwards;
+  animation-delay: calc(var(--i) * 0.18s + 0.1s);
+}
+.boot-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-ice);
+  transform-origin: left;
+  animation: boot-bar 0.95s cubic-bezier(0.3, 0, 0.2, 1) 0.1s both;
+}
+html.booted .boot {
+  display: none;
+}
+/* While the boot screen shows, the hero's own load animations wait for it. */
+html:not(.booted) {
+  --boot-delay: 1.15s;
+}
+@keyframes boot-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes boot-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot {
+    display: none;
+  }
+}
+
+/* Architecture paths: dim by default, lit along the route to a hovered layer */
+.arch-conn {
+  background: rgb(191 224 255 / 45%);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.arch-line {
+  stroke: rgb(191 224 255 / 45%);
+  transition: stroke 0.2s;
+}
+.arch:has(.arch-layer-1:hover) .arch-conn-0,
+.arch:has(.arch-layer-2:hover) :is(.arch-conn-0, .arch-conn-1),
+.arch:has(.arch-svc:hover) :is(.arch-conn-0, .arch-conn-1, .arch-conn-2) {
+  background: var(--color-ice);
+  box-shadow: 0 0 8px rgb(191 224 255 / 70%);
+}
+.arch:has(.arch-svc-0:hover) .arch-branch-0,
+.arch:has(.arch-svc-1:hover) .arch-branch-1,
+.arch:has(.arch-svc-2:hover) .arch-branch-2 {
+  stroke: var(--color-ice);
+}
+
+/* Skill constellation: each line draws from the skill to its project */
+.constellation-line {
+  filter: drop-shadow(0 0 4px rgb(191 224 255 / 45%));
+}
+@keyframes constellation-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .constellation-line {
+    stroke-dasharray: 1;
+    animation: constellation-draw 0.55s cubic-bezier(0.3, 0, 0.2, 1) both;
   }
 }

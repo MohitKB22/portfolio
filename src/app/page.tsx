@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
-import { featuredProjects, portfolio, projects } from '@/data';
+import { featuredProjects, getProjectBySlug, portfolio, projects } from '@/data';
+import { formatMonth } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo';
 import { Hero } from '@/components/sections/hero';
-import { ExperienceTimeline } from '@/components/sections/experience-timeline';
+import { ArchitectureDiagram } from '@/components/sections/architecture-diagram';
+import { TestsChart, type TestRow } from '@/components/sections/tests-chart';
+import { SkillsMap, type MapGroup, type MapTarget } from '@/components/sections/skills-map';
+import { CareerTrajectory, type Stop } from '@/components/sections/career-trajectory';
 import { CallToAction } from '@/components/sections/cta';
 import { FeaturedProject } from '@/components/projects/featured-project';
 import { FeaturedArticle } from '@/components/blog/featured-article';
@@ -12,6 +16,74 @@ import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
 
 export const metadata = buildMetadata({ path: '/' });
+
+/** Test counts per project, from metrics whose label names tests ("Python tests", "Tests"). */
+function testRows(): TestRow[] {
+  return projects
+    .map((project) => {
+      let frontend = 0;
+      let other = 0;
+      for (const metric of project.metrics) {
+        if (!/\btests\b/i.test(metric.label)) continue;
+        const value = Number(metric.value.replace(/[^0-9]/g, ''));
+        if (!Number.isFinite(value) || value <= 0) continue;
+        if (/frontend/i.test(metric.label)) frontend += value;
+        else other += value;
+      }
+      return { slug: project.slug, title: project.title, frontend, other };
+    })
+    .filter((row) => row.frontend + row.other > 0)
+    .sort((a, b) => b.frontend + b.other - (a.frontend + a.other));
+}
+
+/** Skill groups and everything their evidence points to, in a stable order. */
+function skillsData(): { groups: MapGroup[]; targets: MapTarget[] } {
+  const groups: MapGroup[] = portfolio.skillGroups.map((group) => ({
+    id: group.id,
+    name: group.name,
+    skills: group.skills.map((skill) => ({
+      name: skill.name,
+      level: skill.level,
+      evidence: skill.evidence,
+    })),
+  }));
+  const used = new Set(groups.flatMap((group) => group.skills.flatMap((skill) => skill.evidence)));
+  const projectTargets: MapTarget[] = projects
+    .filter((project) => used.has(project.slug))
+    .map((project) => ({
+      id: project.slug,
+      label: project.title,
+      href: `/projects/${project.slug}`,
+    }));
+  const otherTargets: MapTarget[] = Array.from(used)
+    .filter((id) => !getProjectBySlug(id))
+    .map((id) => ({ id, label: id, href: null }));
+  return { groups, targets: [...projectTargets, ...otherTargets] };
+}
+
+/** Education start, then each role in the order it began. */
+function careerStops(): Stop[] {
+  const education = portfolio.education[0];
+  const roles = [...portfolio.experience].sort((a, b) => a.start.localeCompare(b.start));
+  return [
+    ...(education
+      ? [
+          {
+            date: education.start,
+            title: `Started ${education.degree}`,
+            detail: education.field,
+            current: false,
+          },
+        ]
+      : []),
+    ...roles.map((role) => ({
+      date: formatMonth(role.start),
+      title: role.role,
+      detail: role.company,
+      current: role.end === null,
+    })),
+  ];
+}
 
 export default function HomePage() {
   const { profile, thesis } = portfolio;
@@ -40,6 +112,8 @@ export default function HomePage() {
             <FeaturedProject key={project.slug} project={project} />
           ))}
         </div>
+
+        <ArchitectureDiagram className="mt-6" />
       </section>
 
       <section id="about" aria-labelledby="about-heading" className="container-page">
@@ -56,6 +130,8 @@ export default function HomePage() {
           ))}
         </ul>
 
+        <TestsChart rows={testRows()} className="reveal mt-14" />
+
         <ul className="reveal mt-16 grid gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line sm:grid-cols-3">
           {profile.focusAreas.map((area) => (
             <li key={area.title} className="bg-surface p-6 sm:p-7">
@@ -71,22 +147,38 @@ export default function HomePage() {
         </Button>
       </section>
 
-      <section id="experience" aria-labelledby="experience-heading" className="container-page">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div>
-            <SectionHeading
-              id="experience-heading"
-              title="Experience"
-              description={profile.about[1]}
-            />
-            <Button asChild variant="link" className="mt-8">
-              <Link href="/experience">
-                Full experience <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-          </div>
-          <ExperienceTimeline compact />
+      <section id="skills" aria-labelledby="skills-heading" className="container-page">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            id="skills-heading"
+            title="Skills"
+            description="Pick a skill to see the projects, internships and courses it comes from."
+          />
+          <Button asChild variant="secondary" className="shrink-0">
+            <Link href="/skills">
+              All skills <ArrowRight aria-hidden />
+            </Link>
+          </Button>
         </div>
+        <div className="card-surface reveal mt-12 p-6 sm:p-8">
+          <SkillsMap {...skillsData()} />
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-heading" className="container-page">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            id="experience-heading"
+            title="Experience"
+            description={profile.about[1]}
+          />
+          <Button asChild variant="secondary" className="shrink-0">
+            <Link href="/experience">
+              Full experience <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
+        <CareerTrajectory stops={careerStops()} className="mt-14 lg:mt-24 lg:mb-8" />
       </section>
 
       {featuredPost ? (

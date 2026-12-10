@@ -7,6 +7,7 @@ import { formatDate } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { AvailabilityPill } from '@/components/ui/availability-pill';
 import { SocialByName } from '@/components/ui/icons';
+import { DecodeText, TargetingCursor, TiltPanel } from '@/components/motion/hero-effects';
 import { AgentRun } from './agent-run';
 
 const { profile, social } = portfolio;
@@ -80,80 +81,85 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="relative pt-28 pb-4 sm:pt-32 lg:pt-36">
       <div className="container-page">
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
-          <div className="enter">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
-              <div className="flex items-center gap-3.5">
-                <span className="relative size-[3.25rem] shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface">
-                  <Image
-                    src={profile.avatar}
-                    alt={`Portrait of ${profile.name}`}
-                    fill
-                    priority
-                    sizes="52px"
-                    className="object-cover object-top"
-                  />
-                </span>
-                <span className="text-[0.9375rem] font-medium text-ice">{profile.title}</span>
+        <TargetingCursor>
+          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+            <div className="enter">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
+                <div className="flex items-center gap-3.5">
+                  <span className="relative size-[3.25rem] shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface">
+                    <Image
+                      src={profile.avatar}
+                      alt={`Portrait of ${profile.name}`}
+                      fill
+                      priority
+                      sizes="52px"
+                      className="object-cover object-top"
+                    />
+                  </span>
+                  <span className="text-[0.9375rem] font-medium text-ice">{profile.title}</span>
+                </div>
+                <AvailabilityPill />
               </div>
-              <AvailabilityPill />
+
+              <h1
+                id="hero-heading"
+                aria-label={profile.name}
+                className="mt-10 text-[2.5rem] leading-none font-bold tracking-[-0.03em] text-ink [font-stretch:var(--stretch-hero)] sm:text-[3rem] lg:mt-12 lg:text-[3.25rem]"
+              >
+                <DecodeText text={profile.name} />
+              </h1>
+              <p className="text-shine mt-4 max-w-[30em] text-xl leading-snug font-semibold tracking-[-0.01em] [font-stretch:112%] sm:text-[1.375rem] lg:text-2xl">
+                <Subheading text={profile.headline} />
+              </p>
+
+              <p className="mt-6 max-w-[36em] text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
+                {profile.intro}
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg">
+                  <Link href="/projects">
+                    View projects <ArrowRight aria-hidden />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="secondary">
+                  <Link href="/contact">Get in touch</Link>
+                </Button>
+              </div>
+
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="size-4 text-ice" aria-hidden />
+                  {profile.location}
+                </span>
+                <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {heroSocial.map((entry) => {
+                    const external = !entry.url.startsWith('mailto:');
+                    return (
+                      <li key={entry.name}>
+                        <a
+                          href={entry.url}
+                          target={external ? '_blank' : undefined}
+                          rel={external ? 'noopener noreferrer' : undefined}
+                          className="inline-flex items-center gap-2 transition-colors hover:text-ink"
+                        >
+                          <SocialByName name={entry.icon} className="size-4" />
+                          {entry.name}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
 
-            <h1
-              id="hero-heading"
-              className="mt-10 text-[2.5rem] leading-none font-bold tracking-[-0.03em] text-ink [font-stretch:var(--stretch-hero)] sm:text-[3rem] lg:mt-12 lg:text-[3.25rem]"
-            >
-              {profile.name}
-            </h1>
-            <p className="mt-4 max-w-[30em] text-xl leading-snug font-semibold tracking-[-0.01em] text-ice [font-stretch:112%] sm:text-[1.375rem] lg:text-2xl">
-              <Subheading text={profile.headline} />
-            </p>
-
-            <p className="mt-6 max-w-[36em] text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
-              {profile.intro}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg">
-                <Link href="/projects">
-                  View projects <ArrowRight aria-hidden />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link href="/contact">Get in touch</Link>
-              </Button>
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="size-4 text-ice" aria-hidden />
-                {profile.location}
-              </span>
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                {heroSocial.map((entry) => {
-                  const external = !entry.url.startsWith('mailto:');
-                  return (
-                    <li key={entry.name}>
-                      <a
-                        href={entry.url}
-                        target={external ? '_blank' : undefined}
-                        rel={external ? 'noopener noreferrer' : undefined}
-                        className="inline-flex items-center gap-2 transition-colors hover:text-ink"
-                      >
-                        <SocialByName name={entry.icon} className="size-4" />
-                        {entry.name}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+            <div className="enter" style={{ animationDelay: '120ms' }}>
+              <TiltPanel>
+                <AgentRun />
+              </TiltPanel>
             </div>
           </div>
-
-          <div className="enter" style={{ animationDelay: '120ms' }}>
-            <AgentRun />
-          </div>
-        </div>
+        </TargetingCursor>
 
         <LiveSystems />
       </div>
